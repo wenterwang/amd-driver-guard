@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AmdDriverGuard</RootNamespace>
+    <AssemblyName>AmdDriverGuard</AssemblyName>
+    <Version>0.1.0</Version>
+    <Authors>AMD Driver Guard contributors</Authors>
+    <Description>让 Windows 下的 AMD 显卡不掉驱动、稳定运行。</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WMI/CIM 采集显卡信息 -->
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <!-- 本地崩溃历史存储 -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 允许单元测试访问内部评分/判定逻辑 -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>AmdDriverGuard.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Config\driver-rules.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,44 @@
+# .NET 构建产物
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.dll
+*.exe
+*.pdb
+
+# 测试与覆盖率
+TestResults/
+coverage/
+*.trx
+
+# 打包产物
+dist/
+publish/
+*.msi
+*.appx
+
+# 本地配置与数据
+appsettings.local.json
+*.db
+*.db-wal
+*.db-shm
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# OpenSpec 规划文档（用户提示词，不进仓库）
+openspec/
+
+# 本机运行报告（含机器信息，不进仓库）
+AMD自检-*.txt
+AMD-GPU-SelfCheck-*.txt
+
+# 本地工具目录
+.workbuddy/
+.agents/
+.codebuddy/
