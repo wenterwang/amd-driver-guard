@@ -9,7 +9,8 @@ using AmdDriverGuard.Logging;
 namespace AmdDriverGuard.Fix;
 
 /// <summary>
-/// 防复发闭环：高权限计划任务每小时检查“无声掉驱动”特征，异常时用本地驱动静默重装。
+/// 防复发闭环：高权限计划任务每小时检查“无声掉驱动”特征，异常时用官方驱动静默重装。
+/// 驱动优先取本机缓存，缓存没有再从 AMD 官方直链下载并校验，发布包不附带驱动。
 /// 只在设备错误码或刷新率丢失时触发；不追驱动版本，不自动改用户主动升级的版本。
 /// </summary>
 public static class AutoRepair
@@ -63,7 +64,7 @@ public static class AutoRepair
                 <?xml version="1.0" encoding="UTF-16"?>
                 <Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
                   <RegistrationInfo>
-                    <Description>AMD Driver Guard 自动防复发：检测无声掉驱动并用本地驱动修复</Description>
+                    <Description>AMD Driver Guard 自动防复发：检测无声掉驱动并用 AMD 官方驱动修复</Description>
                   </RegistrationInfo>
                   <Triggers>
                     <LogonTrigger><Enabled>true</Enabled></LogonTrigger>
@@ -92,7 +93,7 @@ public static class AutoRepair
                     <Hidden>true</Hidden>
                     <RunOnlyIfIdle>false</RunOnlyIfIdle>
                     <WakeToRun>false</WakeToRun>
-                    <ExecutionTimeLimit>PT30M</ExecutionTimeLimit>
+                    <ExecutionTimeLimit>PT2H</ExecutionTimeLimit>
                     <Priority>7</Priority>
                   </Settings>
                   <Actions Context="Author">
@@ -109,7 +110,7 @@ public static class AutoRepair
             var result = RunProcess("schtasks.exe", $"/Create /TN \"{TaskName}\" /XML \"{xmlPath}\" /F", null, 60000);
             TryDelete(xmlPath);
             return result.exitCode == 0
-                ? (true, "已启用自动防复发：登录后及每小时静默检查，异常时用本地驱动修复")
+                ? (true, "已启用自动防复发：登录后及每小时静默检查，异常时用 AMD 官方驱动修复（缓存优先）")
                 : (false, $"启用失败：{Trim(result.output)}");
         }
         catch (Exception ex)
@@ -125,7 +126,7 @@ public static class AutoRepair
 
         var result = RunProcess("schtasks.exe", $"/Delete /TN \"{TaskName}\" /F", null, 60000);
         return result.exitCode == 0
-            ? (true, "已关闭自动防复发（计划任务已删除，本地驱动文件保留）")
+            ? (true, "已关闭自动防复发（计划任务已删除，已下载的驱动缓存保留）")
             : (false, $"关闭失败：{Trim(result.output)}");
     }
 
@@ -178,10 +179,15 @@ public static class AutoRepair
             return 0;
         }
 
-        var installer = DriverInstaller.FindBundledInstaller();
-        if (installer is null)
+        string installer;
+        try
         {
-            logger.Error("自动防复发", "未找到 resources/drivers 中的本地驱动安装器");
+            installer = DriverInstaller.EnsureCachedInstallerAsync().GetAwaiter().GetResult();
+            logger.Info("自动防复发", $"安装器就绪：{installer}");
+        }
+        catch (Exception ex)
+        {
+            logger.Error("自动防复发", $"获取 AMD 官方驱动失败：{ex.Message}；请检查网络或手动到官网下载");
             return 1;
         }
 
@@ -207,7 +213,7 @@ public static class AutoRepair
     /// </summary>
     private static bool TrySilentInstall(string installer, string dataDir, RuntimeLogger logger)
     {
-        var driverDir = Path.GetDirectoryName(installer) ?? DriverInstaller.BundledDriversDirectory;
+        var driverDir = Path.GetDirectoryName(installer) ?? DriverInstaller.DriverCacheDirectory;
         var extractRoot = Path.Combine(driverDir, "extracted");
         Directory.CreateDirectory(extractRoot);
         var started = DateTime.Now.AddMinutes(-2);

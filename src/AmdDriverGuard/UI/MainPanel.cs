@@ -271,8 +271,8 @@ public sealed class MainPanel : Form
             ? "Raise the refresh rate in Windows display settings and check the cable."
             : "在 Windows 显示设置中调高刷新率，并检查视频连接线。",
         "device" => _s.IsEnglish
-            ? "Use One-click fix -> Reinstall driver; it uses the bundled installer in resources/drivers."
-            : "到“一键修复 → 重装驱动”，会直接用 resources/drivers 里随软件附带的驱动安装器。",
+            ? "Use One-click fix -> Reinstall driver; it downloads the official installer from AMD and caches it locally."
+            : "到“一键修复 → 重装驱动”，程序会从 AMD 官网下载官方驱动并缓存到本地，校验后安装。",
         "tdr" => _s.IsEnglish
             ? "Lock WU driver updates in One-click fix to keep the current stable driver."
             : "建议在“一键修复”页锁定 WU 驱动更新，保持当前稳定驱动。",
@@ -348,15 +348,15 @@ public sealed class MainPanel : Form
             _s.IsEnglish ? "Rollback WU lock" : "回滚 WU 锁定",
             _s.IsEnglish ? "Run" : "执行", RunWuRollback);
 
-        // 一键下载修复：优先用 exe 同级 resources/drivers 里的驱动，官网入口备用
+        // 一键下载修复：从 AMD 官方直链下载到本机缓存，校验后安装；发布包不带驱动
         var rowInstallDriver = FixRow(
-            _s.IsEnglish ? "Reinstall driver - use bundled local installer (fix silent driver failure)" : "重装驱动 · 使用随软件附带的本地驱动（修复无声掉驱动）",
-            _s.IsEnglish ? "Install" : "一键安装", RunInstallDriver);
+            _s.IsEnglish ? "Download & reinstall driver from AMD official (fix silent driver failure)" : "重装驱动 · 从 AMD 官网下载官方驱动（修复无声掉驱动）",
+            _s.IsEnglish ? "Download" : "下载安装", RunInstallDriver);
         var rowOfficial = FixRow(
-            _s.IsEnglish ? "Download driver from AMD official site" : "从 AMD 官网下载驱动",
+            _s.IsEnglish ? "Open AMD official driver page (manual fallback)" : "打开 AMD 官网驱动页（手动兜底）",
             _s.IsEnglish ? "Open" : "打开", RunOpenOfficialDriver);
         var rowDriverFolder = FixRow(
-            _s.IsEnglish ? "Open bundled driver folder (resources/drivers)" : "打开本地驱动目录（resources/drivers）",
+            _s.IsEnglish ? "Open local driver cache folder" : "打开本机驱动缓存目录",
             _s.IsEnglish ? "Open" : "打开", RunOpenDriverFolder);
 
         var rowManualBackup = FixRow(
@@ -378,8 +378,8 @@ public sealed class MainPanel : Form
             ReadOnly = true,
             Dock = DockStyle.Fill,
             Text = _s.IsEnglish
-                ? "Each fix runs separately. If admin rights are needed, a UAC prompt appears automatically.\nAll changes are backed up first and can be rolled back anytime.\nAuto repair installs a hidden high-privilege task: it only checks device errors and refresh rate, then uses the bundled driver. Disable it to remove the task.\nDriver versions are informational only, no forced recommendation."
-                : "每个修复项单独执行，互不影响。\n需要管理员权限时会自动弹出 UAC 授权，修改前自动备份，可随时回滚。\n自动防复发会安装一个隐藏的高权限计划任务：只看设备错误码和刷新率，异常时用随附驱动静默修复；点“关闭”即可删除任务。\n驱动版本仅作信息提示，不强制指定。"
+                ? "Each fix runs separately. If admin rights are needed, a UAC prompt appears automatically.\nAll changes are backed up first and can be rolled back anytime.\nDriver is downloaded from AMD official site into a local cache (verified by SHA256); the release package does NOT bundle it.\nAuto repair installs a hidden high-privilege task: it only checks device errors and refresh rate, then uses the cached driver. Disable it to remove the task.\nDriver versions are informational only, no forced recommendation."
+                : "每个修复项单独执行，互不影响。\n需要管理员权限时会自动弹出 UAC 授权，修改前自动备份，可随时回滚。\n驱动从 AMD 官网直链下载到本机缓存并通过 SHA256 校验，发布包不含驱动；下载一次后可反复使用。\n自动防复发会安装一个隐藏的高权限计划任务：只看设备错误码和刷新率，异常时用缓存驱动静默修复；点“关闭”即可删除任务。\n驱动版本仅作信息提示，不强制指定。"
         };
 
         layout.Controls.Add(rowLock, 0, 0);
@@ -554,21 +554,45 @@ public sealed class MainPanel : Form
             MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
-    /// <summary>一键安装：优先用 resources/drivers 里随软件附带的驱动；找不到再手动选择。</summary>
-    private void RunInstallDriver()
+    /// <summary>一键下载安装：缓存命中直接用，否则从 AMD 官网下载并校验，再提权安装。</summary>
+    private async void RunInstallDriver()
     {
-        var installer = DriverInstaller.FindBundledInstaller();
-        if (installer is null)
+        var cachedReady = File.Exists(DriverInstaller.CachedInstallerPath)
+            && await DriverInstaller.VerifySha256Async(DriverInstaller.CachedInstallerPath);
+        var legacyReady = DriverInstaller.FindBundledInstaller() is not null;
+
+        if (!cachedReady && !legacyReady)
         {
-            using var dialog = new OpenFileDialog
-            {
-                Title = _s.IsEnglish ? "Select AMD driver installer" : "选择 AMD 驱动安装器",
-                Filter = "Driver installer (*.exe;*.msi)|*.exe;*.msi|All files (*.*)|*.*",
-                CheckFileExists = true
-            };
-            if (dialog.ShowDialog(this) != DialogResult.OK) return;
-            installer = dialog.FileName;
+            var needDownload = MessageBox.Show(
+                _s.IsEnglish
+                    ? "No cached driver found. Download the official AMD RX 580 driver (about 700 MB) now?\nIt will be cached at: " + DriverInstaller.DriverCacheDirectory + "\n\nDownloaded once, reused afterwards."
+                    : "本机还没有缓存的驱动。现在从 AMD 官网下载官方 RX 580 驱动（约 700 MB）吗？\n下载后缓存在：" + DriverInstaller.DriverCacheDirectory + "\n\n只下载一次，以后直接复用。",
+                _s.IsEnglish ? "Download driver" : "下载驱动",
+                MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
+            if (needDownload != DialogResult.OK) return;
         }
+
+        using var downloadDialog = new DriverDownloadDialog(_s.IsEnglish);
+        if (!cachedReady && !legacyReady) downloadDialog.Show(this);
+        var progress = new Progress<DriverDownloadProgress>(p => downloadDialog.Report(p));
+
+        string installer;
+        try
+        {
+            installer = await DriverInstaller.EnsureCachedInstallerAsync(progress);
+        }
+        catch (Exception ex)
+        {
+            downloadDialog.Hide();
+            var fallback = MessageBox.Show(
+                (_s.IsEnglish ? "Download failed: " : "下载失败：") + ex.Message + Environment.NewLine + Environment.NewLine +
+                (_s.IsEnglish ? "Open the AMD official page to download manually?" : "是否打开 AMD 官网手动下载？"),
+                _s.IsEnglish ? "Download failed" : "下载失败",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (fallback == DialogResult.Yes) RunOpenOfficialDriver();
+            return;
+        }
+        downloadDialog.Hide();
 
         var confirm = MessageBox.Show(
             _s.IsEnglish
@@ -583,15 +607,54 @@ public sealed class MainPanel : Form
             MessageBoxButtons.OK, ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
     }
 
-    /// <summary>打开本地驱动目录，方便用户查看/替换随软件附带的驱动安装器。</summary>
+    /// <summary>打开本机驱动缓存目录，方便用户查看已下载的安装器。</summary>
     private void RunOpenDriverFolder()
     {
-        var (ok, msg) = DriverInstaller.OpenBundledDriversFolder();
-        MessageBox.Show(msg, _s.IsEnglish ? "Local driver folder" : "本地驱动目录",
+        var (ok, msg) = DriverInstaller.OpenDriverCacheFolder();
+        MessageBox.Show(msg, _s.IsEnglish ? "Local driver cache" : "本机驱动缓存",
             MessageBoxButtons.OK, ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
     }
 
-    /// <summary>官网下载入口：打开 AMD 官方驱动页（后续可接自动拉取）。</summary>
+    /// <summary>下载进度对话框：非模态显示百分比与已下载大小，不阻塞 UI。</summary>
+    private sealed class DriverDownloadDialog : Form
+    {
+        private readonly ProgressBar _bar = new() { Dock = DockStyle.Top, Height = 26, Maximum = 100 };
+        private readonly Label _label = new()
+        {
+            Dock = DockStyle.Top, Height = 46, TextAlign = ContentAlignment.MiddleLeft,
+            Padding = new Padding(8, 0, 8, 0)
+        };
+        private readonly bool _english;
+
+        public DriverDownloadDialog(bool english)
+        {
+            _english = english;
+            Text = english ? "Downloading AMD driver..." : "正在下载 AMD 官方驱动...";
+            Width = 480;
+            Height = 148;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            StartPosition = FormStartPosition.CenterParent;
+            MinimizeBox = false;
+            MaximizeBox = false;
+            ShowInTaskbar = false;
+            _label.Text = english ? "Connecting to AMD official site..." : "正在连接 AMD 官网...";
+            Controls.Add(_bar);    // 下方的 top-dock
+            Controls.Add(_label);  // 后加的显示在上方
+        }
+
+        public void Report(DriverDownloadProgress p)
+        {
+            _bar.Value = (int)Math.Round(p.Percent);
+            var size = p.TotalBytes.HasValue
+                ? $"{p.BytesReceived / 1048576.0:F0} / {p.TotalBytes.Value / 1048576.0:F0} MB"
+                : $"{p.BytesReceived / 1048576.0:F0} MB";
+            _label.Text = (_english
+                ? "Downloading from AMD official site (resume supported): "
+                : "正在从 AMD 官网下载（支持断点续传）：") + size;
+        }
+    }
+
+    /// <summary>手动兜底：打开 AMD 官方驱动页。</summary>
     private void RunOpenOfficialDriver()
     {
         var (ok, msg) = AmdDriverGuard.Fix.DriverInstaller.OpenOfficialDownload();
@@ -599,7 +662,7 @@ public sealed class MainPanel : Form
             MessageBoxButtons.OK, ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
     }
 
-    /// <summary>启用自动防复发：一次 UAC 安装高权限计划任务，之后无声掉驱动自动本地修复。</summary>
+    /// <summary>启用自动防复发：一次 UAC 安装高权限计划任务，之后无声掉驱动自动下载/用缓存修复。</summary>
     private void RunEnableAutoRepair() => RunElevatedFix(
         () => AutoRepair.InstallTask(Environment.ProcessPath ?? Application.ExecutablePath),
         "--install-autorepair",

@@ -10,7 +10,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>AmdDriverGuard</RootNamespace>
     <AssemblyName>AmdDriverGuard</AssemblyName>
-    <Version>0.9.3</Version>
+    <Version>0.9.4</Version>
     <Authors>AMD Driver Guard contributors</Authors>
     <Description>让 Windows 下的 AMD 显卡不掉驱动、稳定运行。</Description>
   </PropertyGroup>
