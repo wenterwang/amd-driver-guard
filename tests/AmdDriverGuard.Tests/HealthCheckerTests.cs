@@ -118,6 +118,36 @@ public class HealthCheckerTests
     }
 
     [Fact]
+    public void 设备加载失败CM_PROB_判异常且设备项失败()
+    {
+        var probe = new FakeProbe(deviceOk: false,
+            deviceDetail: "AMD Radeon RX 580 2048SP · CM_PROB_FAILED_ADD（加载失败）");
+        var report = Create(probe: probe).Check();
+        Assert.Equal("异常", report.Verdict);
+        Assert.Equal(CheckStatus.Fail, report.Items.First(i => i.Key == "device").Status);
+        Assert.Contains("FAILED_ADD", report.Items.First(i => i.Key == "device").Detail);
+    }
+
+    [Fact]
+    public void 设备失败且刷新率读不到_刷新率不重复扣分()
+    {
+        // 设备加载失败时 WMI 刷新率为 0，属连带症状，标 Info 不重复扣 10 分
+        var gpu = new FakeGpuProvider(new GpuInfo
+        {
+            Name = "AMD Radeon RX 580 2048SP",
+            DriverVersion = "31.0.21924.61",
+            RefreshRate = 0,
+            Status = "Error"
+        });
+        var probe = new FakeProbe(deviceOk: false, deviceDetail: "CM_PROB_FAILED_ADD");
+        var report = Create(gpu: gpu, probe: probe).Check();
+        Assert.Equal(CheckStatus.Info, report.Items.First(i => i.Key == "refresh").Status);
+        Assert.Contains("设备异常", report.Items.First(i => i.Key == "refresh").Detail);
+        // 100 - device(20) = 80，不再扣 refresh(10)
+        Assert.Equal(80, report.HealthScore);
+    }
+
+    [Fact]
     public void 评分下限为0()
     {
         var items = new[]

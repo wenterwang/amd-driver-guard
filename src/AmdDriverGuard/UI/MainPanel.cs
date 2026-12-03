@@ -271,8 +271,8 @@ public sealed class MainPanel : Form
             ? "Raise the refresh rate in Windows display settings and check the cable."
             : "在 Windows 显示设置中调高刷新率，并检查视频连接线。",
         "device" => _s.IsEnglish
-            ? "If a yellow mark appears, reinstall or roll back the driver."
-            : "出现黄色感叹号时，重装驱动或回滚到上一版稳定驱动。",
+            ? "Use One-click fix -> Reinstall driver; it uses the bundled installer in resources/drivers."
+            : "到“一键修复 → 重装驱动”，会直接用 resources/drivers 里随软件附带的驱动安装器。",
         "tdr" => _s.IsEnglish
             ? "Lock WU driver updates in One-click fix to keep the current stable driver."
             : "建议在“一键修复”页锁定 WU 驱动更新，保持当前稳定驱动。",
@@ -321,8 +321,8 @@ public sealed class MainPanel : Form
     /// <summary>一键修复：每个修复项独立一行、独立执行按钮，不再多选。</summary>
     private void BuildFix()
     {
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 7, ColumnCount = 1, Padding = new Padding(4) };
-        for (var i = 0; i < 6; i++) layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 10, ColumnCount = 1, Padding = new Padding(4) };
+        for (var i = 0; i < 9; i++) layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
         Control FixRow(string title, string buttonText, Action run)
@@ -348,6 +348,17 @@ public sealed class MainPanel : Form
             _s.IsEnglish ? "Rollback WU lock" : "回滚 WU 锁定",
             _s.IsEnglish ? "Run" : "执行", RunWuRollback);
 
+        // 一键下载修复：优先用 exe 同级 resources/drivers 里的驱动，官网入口备用
+        var rowInstallDriver = FixRow(
+            _s.IsEnglish ? "Reinstall driver - use bundled local installer (fix silent driver failure)" : "重装驱动 · 使用随软件附带的本地驱动（修复无声掉驱动）",
+            _s.IsEnglish ? "Install" : "一键安装", RunInstallDriver);
+        var rowOfficial = FixRow(
+            _s.IsEnglish ? "Download driver from AMD official site" : "从 AMD 官网下载驱动",
+            _s.IsEnglish ? "Open" : "打开", RunOpenOfficialDriver);
+        var rowDriverFolder = FixRow(
+            _s.IsEnglish ? "Open bundled driver folder (resources/drivers)" : "打开本地驱动目录（resources/drivers）",
+            _s.IsEnglish ? "Open" : "打开", RunOpenDriverFolder);
+
         var rowManualBackup = FixRow(
             _s.IsEnglish ? "Back up current WU setting now (restore point, no admin needed)" : "手动备份当前 WU 设置（建立回滚点，无需管理员）",
             _s.IsEnglish ? "Back up" : "立即备份", RunManualBackup);
@@ -368,9 +379,12 @@ public sealed class MainPanel : Form
         layout.Controls.Add(rowLock, 0, 0);
         layout.Controls.Add(rowDdu, 0, 1);
         layout.Controls.Add(rowRollback, 0, 2);
-        layout.Controls.Add(rowManualBackup, 0, 3);
-        layout.Controls.Add(btnBackup, 0, 4);
-        layout.Controls.Add(note, 0, 6);
+        layout.Controls.Add(rowInstallDriver, 0, 3);
+        layout.Controls.Add(rowOfficial, 0, 4);
+        layout.Controls.Add(rowDriverFolder, 0, 5);
+        layout.Controls.Add(rowManualBackup, 0, 6);
+        layout.Controls.Add(btnBackup, 0, 7);
+        layout.Controls.Add(note, 0, 9);
         _pageFix.Controls.Add(layout);
     }
 
@@ -505,7 +519,14 @@ public sealed class MainPanel : Form
         {
             var exe = Environment.ProcessPath ?? Application.ExecutablePath;
             // runas 触发 UAC；提权实例执行完自动弹结果窗。回到概览页即可刷新状态。
-            Process.Start(new ProcessStartInfo(exe, subCommand) { Verb = "runas", UseShellExecute = true });
+            // CreateNoWindow + WindowStyle.Hidden：避免提权子进程闪黑框
+            Process.Start(new ProcessStartInfo(exe, subCommand)
+            {
+                Verb = "runas",
+                UseShellExecute = true,
+                CreateNoWindow = true,
+                WindowStyle = ProcessWindowStyle.Hidden
+            });
         }
         catch (System.ComponentModel.Win32Exception)
         {
@@ -523,6 +544,51 @@ public sealed class MainPanel : Form
         MessageBox.Show(string.Join(Environment.NewLine, FixGuidance.DduSteps),
             _s.IsEnglish ? "DDU cleanup guide" : "DDU 清理引导",
             MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    /// <summary>一键安装：优先用 resources/drivers 里随软件附带的驱动；找不到再手动选择。</summary>
+    private void RunInstallDriver()
+    {
+        var installer = DriverInstaller.FindBundledInstaller();
+        if (installer is null)
+        {
+            using var dialog = new OpenFileDialog
+            {
+                Title = _s.IsEnglish ? "Select AMD driver installer" : "选择 AMD 驱动安装器",
+                Filter = "Driver installer (*.exe;*.msi)|*.exe;*.msi|All files (*.*)|*.*",
+                CheckFileExists = true
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+            installer = dialog.FileName;
+        }
+
+        var confirm = MessageBox.Show(
+            _s.IsEnglish
+                ? "Install driver from:\n" + installer + "\n\nThe installer will be launched with administrator rights. Finish the wizard, then reboot and re-run the check."
+                : "将使用驱动安装器：\n" + installer + "\n\n安装器会以管理员权限启动。请在向导中完成安装，之后重启电脑并重新自检。",
+            _s.IsEnglish ? "Reinstall driver" : "重装驱动",
+            MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
+        if (confirm != DialogResult.OK) return;
+
+        var (ok, msg) = DriverInstaller.InstallFromLocal(installer);
+        MessageBox.Show(msg, _s.IsEnglish ? "Install driver" : "安装驱动",
+            MessageBoxButtons.OK, ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+    }
+
+    /// <summary>打开本地驱动目录，方便用户查看/替换随软件附带的驱动安装器。</summary>
+    private void RunOpenDriverFolder()
+    {
+        var (ok, msg) = DriverInstaller.OpenBundledDriversFolder();
+        MessageBox.Show(msg, _s.IsEnglish ? "Local driver folder" : "本地驱动目录",
+            MessageBoxButtons.OK, ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+    }
+
+    /// <summary>官网下载入口：打开 AMD 官方驱动页（后续可接自动拉取）。</summary>
+    private void RunOpenOfficialDriver()
+    {
+        var (ok, msg) = AmdDriverGuard.Fix.DriverInstaller.OpenOfficialDownload();
+        MessageBox.Show(msg, _s.IsEnglish ? "Official driver" : "官网驱动",
+            MessageBoxButtons.OK, ok ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
     }
 
     /// <summary>手动备份当前 WU 设置为回滚点（只读注册表，无需管理员）。</summary>

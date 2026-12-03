@@ -62,7 +62,11 @@ public static class SingleInstance
                 Style = 0,      // 无 WS_VISIBLE：窗口不可见
                 Parent = IntPtr.Zero
             };
-            CreateHandle(cp);
+            // 创建隐藏窗口偶发 Win32Exception(1400)，不能让它杀掉托盘进程。
+            // 失败时降级：重复启动仍可通知（SendMessageTimeout 走 HWND_BROADCAST），
+            // 只是本实例收不到广播，用户仍可双击托盘图标打开面板。
+            try { CreateHandle(cp); }
+            catch (System.ComponentModel.Win32Exception) { /* 降级：不影响托盘主功能 */ }
         }
 
         protected override void WndProc(ref Message m)
@@ -75,6 +79,10 @@ public static class SingleInstance
             base.WndProc(ref m);
         }
 
-        public void Dispose() => DestroyHandle();
+        public void Dispose()
+        {
+            // 句柄创建失败时 Handle 为 0，DestroyHandle 会抛异常
+            if (Handle != IntPtr.Zero) DestroyHandle();
+        }
     }
 }

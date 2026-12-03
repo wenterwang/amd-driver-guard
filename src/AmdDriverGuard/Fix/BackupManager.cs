@@ -8,7 +8,9 @@ public sealed record BackupEntry
     public string OperationId { get; init; } = string.Empty;
     public string RegistryPath { get; init; } = string.Empty;
     public string ValueName { get; init; } = string.Empty;
-    public object? OriginalValue { get; init; }
+    /// <summary>注册表原值。用强类型 int? 而非 object：object 经 JSON 往返会变成
+    /// JsonElement，写回 Registry.SetValue(...DWord) 时报"值类型不匹配"。</summary>
+    public int? OriginalValue { get; init; }
     public DateTime CreatedAt { get; init; }
 }
 

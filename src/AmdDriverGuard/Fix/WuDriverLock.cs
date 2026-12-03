@@ -29,7 +29,7 @@ public sealed class WuDriverLock
         try
         {
             using var key = Registry.LocalMachine.OpenSubKey(KeyPath);
-            var original = key?.GetValue(ValueName);
+            var original = key?.GetValue(ValueName) as int?;
             _backups.Upsert(new BackupEntry
             {
                 OperationId = OperationId,
@@ -56,7 +56,7 @@ public sealed class WuDriverLock
         try
         {
             using var key = Registry.LocalMachine.CreateSubKey(KeyPath, true);
-            var original = key?.GetValue(ValueName);
+            var original = key?.GetValue(ValueName) as int?;
             _backups.Add(new BackupEntry
             {
                 OperationId = OperationId,

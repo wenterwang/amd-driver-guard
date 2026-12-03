@@ -1,14 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <!-- WinExe：Windows 不分配控制台，双击启动不再闪黑框。
+         命令行模式（check/export-diag 参数）由 Program 调用 AttachConsole 获取输出。 -->
+    <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>AmdDriverGuard</RootNamespace>
     <AssemblyName>AmdDriverGuard</AssemblyName>
-    <Version>0.1.0</Version>
+    <Version>0.9.2</Version>
     <Authors>AMD Driver Guard contributors</Authors>
     <Description>让 Windows 下的 AMD 显卡不掉驱动、稳定运行。</Description>
   </PropertyGroup>

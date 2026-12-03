@@ -61,28 +61,35 @@ public sealed class HealthChecker
             });
         }
 
-        // [2] 刷新率 >= 阈值
-        var rates = gpus.Where(g => g.IsAmd).Select(g => g.RefreshRate).ToList();
-        var refreshOk = rates.Count > 0 && rates.Any(r => r >= _config.MinRefreshRate);
-        items.Add(new CheckItem
-        {
-            Key = "refresh",
-            DisplayName = $"刷新率 >= {_config.MinRefreshRate}Hz",
-            Status = refreshOk ? CheckStatus.Pass : CheckStatus.Fail,
-            Detail = rates.Count > 0 ? string.Join(", ", rates) + " Hz" : "无数据",
-            Source = "Win32_VideoController -> CurrentRefreshRate"
-        });
-
-        // [3] 设备管理器黄色感叹号
+        // [3] 设备管理器识别（先查，刷新率判定要引用其结果）
         var (deviceOk, deviceDetail) = _probe.CheckDeviceStatus();
         items.Add(new CheckItem
         {
             Key = "device",
             DisplayName = "设备管理器识别",
-            Tip = "对应设备管理器中的黄色感叹号：识别正常 = 无感叹号；不识别 = 设备管理器出现黄色感叹号",
+            Tip = "设备管理器中显卡是否有黄色感叹号/错误码。错误码 15=加载失败、28=未装驱动、31=设备异常，均属'无声掉驱动'，不会触发 TDR 事件。",
             Status = deviceOk ? CheckStatus.Pass : CheckStatus.Fail,
-            Detail = deviceOk ? "无" : deviceDetail,
-            Source = "Win32_VideoController -> Status"
+            Detail = deviceOk ? "正常" : deviceDetail,
+            Source = "Win32_PnPEntity -> ConfigManagerErrorCode"
+        });
+
+        // [2] 刷新率 >= 阈值
+        // 设备加载失败（CM_PROB_*）时 WMI 读不到刷新率返回 0，这是连带症状，
+        // 不重复判为独立故障（设备项已重扣 20 分），标 Info 并说明原因。
+        var rates = gpus.Where(g => g.IsAmd).Select(g => g.RefreshRate).ToList();
+        var refreshOk = rates.Count > 0 && rates.Any(r => r >= _config.MinRefreshRate);
+        var refreshStatus = refreshOk ? CheckStatus.Pass
+            : !deviceOk ? CheckStatus.Info : CheckStatus.Fail;
+        var refreshDetail = rates.Count > 0 && rates.Any(r => r > 0)
+            ? string.Join(", ", rates.Where(r => r > 0)) + " Hz"
+            : !deviceOk ? "读不到（设备异常，见设备管理器识别）" : "无数据";
+        items.Add(new CheckItem
+        {
+            Key = "refresh",
+            DisplayName = $"刷新率 >= {_config.MinRefreshRate}Hz",
+            Status = refreshStatus,
+            Detail = refreshDetail,
+            Source = "Win32_VideoController -> CurrentRefreshRate"
         });
 
         // [4] TDR 事件扫描

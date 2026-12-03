@@ -19,22 +19,22 @@ public static class Program
     private static string DataDir => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AMD-Driver-Guard");
 
-    // 双击（无参数）时隐藏控制台窗口；命令行模式保留控制台输出
+    // WinExe 默认无控制台：命令行模式（--check 等）从父进程继承或新建控制台，
+    // 让 Console.WriteLine 的输出在 cmd/PowerShell 里可见；双击场景不附加，故无黑框。
     [DllImport("kernel32.dll")]
-    private static extern IntPtr GetConsoleWindow();
-    [DllImport("user32.dll")]
-    private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
-    private const int SwHide = 0;
+    private static extern bool AttachConsole(int dwProcessId);
+    [DllImport("kernel32.dll")]
+    private static extern bool FreeConsole();
+    private const int AttachParentProcess = -1;
 
     [STAThread]
     public static int Main(string[] args)
     {
-        // 无参数 = 双击托盘常驻：隐藏黑框；带参数 = 命令行：保留控制台
-        if (args.Length == 0)
-        {
-            var consoleWnd = GetConsoleWindow();
-            if (consoleWnd != IntPtr.Zero) ShowWindow(consoleWnd, SwHide);
-        }
+        // 仅命令行模式附加控制台；双击（无参数）不附加 → 彻底无黑框
+        var cliMode = args.Length > 0 && args.Any(a =>
+            a is "--check" or "--export-diag" or "--ddu-guide");
+        if (cliMode) AttachConsole(AttachParentProcess);
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => { if (cliMode) FreeConsole(); };
 
         // 顶层兜底：任何未处理异常写入日志，避免静默崩溃无法定位
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
