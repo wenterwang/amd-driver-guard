@@ -1,1 +1,175 @@
-IyBBTUQgRHJpdmVyIEd1YXJk77yIQU1EIOmpseWKqOWuiOaKpO+8iQ0KDQo+ICoq6K6pIFdpbmRvd3Mg5LiL55qEIEFNRCDmmL7ljaHkuI3mjonpqbHliqjjgIHnqLPlrprov5DooYzjgIIqKg0KDQrkuIDkuKrpnaLlkJHmma7pgJrnlKjmiLfnmoQgQU1EIOaYvuWNoeWuiOaKpOW3peWFt+OAguWug+WcqOezu+e7n+aJmOebmOmHjOWuiemdmei/kOihjO+8jOWunuaXtuaNleiOt+mpseWKqOi2heaXtu+8iFREUu+8ieW0qea6g++8jOiusOW9leW0qea6g+WOhuWPsu+8jOW5tuaPkOS+m+WPr+Wbnua7mueahOS/ruWkjeW8leWvvOOAguWPguiAgyBCYXR0ZXJ5SHViIOeahOaegeeugOS6pOS6kuKAlOKAlOW5s+aXtuS4jeaJk+aJsO+8jOmcgOimgeaXtuS4gOecvOeci+a4heOAgg0KDQojIyDmgI7kuYjnlKgNCg0KIyMjIOS4i+i9vQ0KDQrliLDmnKzku5PlupPnmoQgKipbUmVsZWFzZXMg6aG16Z2iXSguLi8uLi9yZWxlYXNlcykqKiDkuIvovb3mnIDmlrDniYjpmYTku7YgKipgQW1kRHJpdmVyR3VhcmQtdjAuOS4zLXdpbi14NjQuemlwYCoq77yI57qmIDcwMCBNQu+8ieOAguWOi+e8qeWMhemHjOacieS4pOagt+S4nOilv++8mg0KDQpgYGANCkFtZERyaXZlckd1YXJkLmV4ZSAgICAgICAgICAgICAgICAgICAgICAgICDihpAg5Li756iL5bqP77yI5YWN5a6J6KOF44CB5YaF572u6L+Q6KGM546v5aKD77yJDQpyZXNvdXJjZXMvZHJpdmVycy93aHFsLWFtZC1zb2Z0d2FyZS0uLi5leGUgIOKGkCBBTUQg5a6Y572RIFJYIDU4MCDpqbHliqggMjYuMTIuMe+8iDYyMyBNQu+8iQ0KYGBgDQoNCioq6K+35oqK5pW05Liq5Y6L57yp5YyF6Kej5Y6L5Yiw5ZCM5LiA5Liq5paH5Lu25aS5KirvvIzkuI3opoHlj6rmioogZXhlIOaLluWHuuadpeKAlOKAlOmpseWKqOWuieijheWZqOWwseWcqOaXgei+ueeahCBgcmVzb3VyY2VzL2RyaXZlcnNgIOmHjO+8jOOAjOS4gOmUruS/ruWkjSDihpIg6YeN6KOF6amx5Yqo44CN5Lya55u05o6l6LCD55So5a6D77yM5LiN6ZyA6KaB5YaN5LiK572R5om+44CC5LuF5pSv5oyBIFdpbmRvd3MgMTAvMTEgNjQg5L2N44CCDQoNCiMjIyDov5DooYwNCg0K5Y+M5Ye76Kej5Y6L5ZCO55qEIGBBbWREcml2ZXJHdWFyZC5leGVgIOWNs+WPr++8jOeoi+W6j+S8mue8qeWIsOWPs+S4i+inkuaJmOebmO+8jOW5s+aXtuWuiemdmeS4jeW8ueeql+OAgg0KDQotICoq55yL54q25oCBKirvvJrpvKDmoIfnp7vliLDmiZjnm5gg8J+FkCDlm77moIfvvIzkuIDlj6Xor53lkYror4nkvaDjgIzpqbHliqjmraPluLjjgI3ov5jmmK/jgIzpqbHliqjlvILluLjjgI3vvJvlm77moIfnu7895q2j5bi444CB6buEPeaPkOekuuOAgee6oj3lvILluLjjgIINCi0gKirnnIvor6bmg4UqKu+8muWPjOWHu+Wbvuagh+aJk+W8gOmdouadv++8jOm7mOiupOWBnOWcqOOAjOamguiniOOAjeKAlOKAlOeKtuaAgeOAgeWBpeW6t+WIhuOAgeaYvuWNoeOAgeajgOa1i+aYjue7huS4gOWxj+eci+WujO+8m+eCueajgOa1i+aYjue7huS7u+aEj+S4gOihjO+8jOS4i+aWueWxleW8gOivpemhueeahOivtOaYjuS4juW7uuiuruOAgg0KLSAqKuWPs+mUruiPnOWNlSoq77ya44CM56uL5Y2z6Ieq5qOA44CN77yI5by55rCU5rOh5ZGK55+l57uT5p6c77yJ44CB44CM5omT5byA6Z2i5p2/44CN44CB44CM5a+85Ye66K+K5pat5YyF44CN77yI5Y+N6aaI6Zeu6aKY5pe255So77yJ44CB44CM6YCA5Ye644CN44CCDQotICoq5bSp5rqD5Y6G5Y+yIC8g5LiA6ZSu5L+u5aSNKirvvJrpnaLmnb/lt6bkvqfliIfmjaLjgILljoblj7LmjInpqbHliqjniYjmnKzogZrlkIjvvIznnIvmuIXlk6rniYjmnIDnqLPvvJvkv67lpI3pobnlkIToh6rni6znq4vmiafooYzjgIHlj6/lpIfku73lm57mu5rvvIzpnIDopoHnrqHnkIblkZjmnYPpmZDml7bkvJroh6rliqjlvLnmjojmnYPjgIINCi0gKirpmLLlpI3lj5HmqKHlvI8qKu+8muWcqOOAjOS4gOmUruS/ruWkjeOAjeeCueS4gOasoeOAjOWQr+eUqOiHquWKqOmYsuWkjeWPkeOAje+8jOS5i+WQjuavj+Wwj+aXtumdmem7mOajgOafpeiuvuWkh+mUmeivr+eggeWSjOWIt+aWsOeOh++8m+WPkeeOsOaXoOWjsOaOiempseWKqOWwseeUqCBgcmVzb3VyY2VzL2RyaXZlcnNgIOmHjOeahOacrOWcsOmpseWKqOmdmem7mOmHjeijhe+8jOS4i+S4gOi9ruiHquWKqOWkjeajgOOAgueCueOAjOWFs+mXreOAjeWNs+WIoOmZpOiuoeWIkuS7u+WKoeOAgg0KDQrlrozmlbTml6XluLjmk43kvZzvvIjnu5PmnpzmgI7kuYjnnIvjgIHkv67lpI3mraXpqqTjgIHluLjop4Hpl67popjvvInop4EgKipb5pON5L2c5omL5YaMXShkb2NzL+aTjeS9nOaJi+WGjC5tZCkqKuOAgg0KDQojIyDkuLrku4DkuYjlgZrov5nkuKoNCg0KQU1EIOaYvuWNoe+8iOWwpOWFtuaYr+iAgeWNoe+8iemVv+acn+mlseWPlyLmjonpqbHliqgi5Zuw5omw77ya5ri45oiP5Lit56qB54S26buR5bGP44CB55S76Z2i5Ya757uT44CB6amx5Yqo6YeN572u5o+Q56S644CC6L+Z5Liq6Zeu6aKY5pyJ5Lik5Liq546w54q277yaDQoNCi0gKipBTUQg5a6Y5pa56K+K5pat5bel5YW377yIUmFkZW9uIEdQVSBEZXRlY3RpdmXvvInlj6rmlK/mjIEgUlggNjAwMC83MDAwIOaWsOWNoSoq77yM6ICB5Y2h55So5oi36KKr5o6S6Zmk5Zyo5aSW77ybDQotIOS4gOasoeaAp+iHquajgOS8mua8j+aOieWBtuWPkeW0qea6g+KAlOKAlOajgOafpeeahOmCo+S4gOeerOmXtOW+gOW+gOaYryLmraPluLgi55qE77yM5bSp5rqD6K6w5b2V5Y206Lq65Zyo5LqL5Lu25pel5b+X6YeM44CCDQoNCuacrOmhueebruaKiiLmir3moLfoh6rmo4Ai5Y2H57qn5Li6IuW4uOmpu+WPluivgSArIOW0qea6g+WOhuWPsiArIOS/ruWkjeW8leWvvCLvvIzloavooaXov5nkuKrnqbrnmb3jgIINCg0KIyMjIOS4gOasoeecn+WunuiviuaWre+8mumUgeS6hiBXVSDkuZ/kvJoi5o6J6amx5YqoIg0KDQoyMDI2LTEyLTAzIOacrOacuuWunua1i++8jFdVIOmUgeS4gOebtOaYr+W8gOWQr+eKtuaAge+8iGBFeGNsdWRlV1VEcml2ZXJzSW5RdWFsaXR5VXBkYXRlID0gMWDvvInvvIzkvYboh6rmo4Dku43liKTlvILluLjjgILor4Hmja7pk77lpoLkuIvvvJoNCg0KYGBgbWVybWFpZA0KZmxvd2NoYXJ0IExSDQpBWzE3OjM4IOiHquajgOW8guW4uF0gLS0+IEJb6amx5YqoIDMxLjAuMjE5MjQuNjEg5a2Y5ZyoXQ0KQiAtLT4gQ1vorr7lpIfnrqHnkIblmajplJnor6/noIEgMzFdDQpDIC0tPiBEW1REUiDkuovku7YgMCDmrKFdDQpEIC0tPiBFW1NldHVwQVBJOiAweDFmIENNX1BST0JfRkFJTEVEX0FERCAvIDB4YzAwMDAwMDFdDQpFIC0tPiBGW+e7k+iuuu+8muS4jeaYryBXVSDopobnm5bvvIzogIzmmK/pqbHliqjljIXmnKrog73liqDovb3orr7lpIddDQpGIC0tPiBHWzE4OjA4IOacrOWcsOWuieijhSAyNi4xMi4xIOWQjuaBouWkjV0NCmBgYA0KDQrkuZ/lsLHmmK/or7TvvIzov5nnsbsi5peg5aOw5o6J6amx5YqoIuWSjCBXVSDoh6rliqjmm7TmlrDml6DlhbPvvIzkuI3og73pnaDplIEgV1Ug6Kej5Yaz77yb5q2j56Gu5YGa5rOV5piv55So5pys5Zyw6ZqP6ZmE6amx5Yqo6YeN5paw5a6J6KOF44CC5bel5YW35bey5oqK44CM5LiA6ZSu5L+u5aSNIOKGkiDph43oo4XpqbHliqjjgI3mlLnmiJAqKuS8mOWFiOiwg+eUqCBgcmVzb3VyY2VzL2RyaXZlcnNgIOmHjOeahOmpseWKqCoq44CCDQoNCiMjIOWKn+iDvQ0KDQotIPCfm6HvuI8gKirmiZjnm5jluLjpqbsqKu+8muWPs+S4i+inkiBBIOWtl+avjeWbvuagh++8iEFNRCDmoIfor4bvvInvvIznu78v6buEL+e6ouS4ieiJsuaYvuekuuWBpeW6t+eKtuaAge+8jOmbtuaVsOaNruW4uOmpu+OAgeS4jeaJk+aJsA0KLSDwn5SNICoq5a6e5pe25o2V6I63IFREUioq77ya6K6i6ZiF57O757uf5LqL5Lu25pel5b+X77yM5o6J6amx5Yqo5pe256uL5Yi76K6w5LiL5pe26Ze05LiO6amx5Yqo5ZCN77yM5LiN5YaN5ryP5o6J5YG25Y+R5bSp5rqDDQotIPCfk4ogKirltKnmuoPljoblj7IqKu+8muacrOWcsOS/neWtmOavj+asoeW0qea6g++8jOaMiempseWKqOeJiOacrOiBmuWQiOe7n+iuoe+8jOeci+a4heWTqueJiOmpseWKqOacgOeosw0KLSDwn5SnICoq5L+u5aSN5byV5a+8KirvvJrplIHlrprpqbHliqjpmLIgV1Ug6KaG55uW44CBRERVIOa4heeQhuW8leWvvO+8jOaJgOacieezu+e7n+S/ruaUueWPr+Wkh+S7veOAgeWPr+Wbnua7mg0KLSDwn6SWICoq6Ziy5aSN5Y+R6Zet546vKirvvJrkuIDmrKHmjojmnYPlronoo4Xpq5jmnYPpmZDorqHliJLku7vliqHvvIzorr7lpIfplJnor6/noIEv5Yi35paw546H5byC5bi45pe26Ieq5Yqo55So5pys5Zyw6amx5Yqo6Z2Z6buY6YeN6KOF77yM6YeN5ZCv5ZCO6Ieq5Yqo5aSN5qOA77yb5Y+v6ZqP5pe25YWz6ZetDQotIPCfk4QgKiror6bnu4bmiqXlkYoqKu+8muaOp+WItuWPsOe7mee7k+iuuu+8jOaWh+S7tueVmeWujOaVtOaXpeW/l++8jOe7k+aenOeKtuaAgeWGmei/m+aWh+S7tuWQjQ0KLSDwn5OmICoq5LiA6ZSu6K+K5pat5YyFKirvvJrlj7PplK7miZjnm5jjgIzlr7zlh7ror4rmlq3ljIXjgI3vvIjmiJYgYC0tZXhwb3J0LWRpYWdg77yJ77yM5oqK546v5aKD5pGY6KaB44CB5bSp5rqD5Y6G5Y+y44CB6L+Q6KGM5pel5b+X44CB6Ieq5qOA5oql5ZGK5omT5oiQIHppcCDmlL7moYzpnaLvvIzlj43ppojpl67popjml7bnm7TmjqXlj5Hov5nkuKrmlofku7bvvIzot6/lvoToh6rliqjohLHmlY8NCi0g8J+MkCAqKuWkmuivreiogCoq77ya5Lit5paHIC8g6Iux5paHDQotIPCflqXvuI8gKirljZXlrp7kvosqKu+8mumHjeWkjeWPjOWHu+S4jeS8muWkmuW8gO+8jOiHquWKqOaKiuW3suaciemdouadv+iwg+WIsOWJjeWPsA0KDQojIyDnlYzpnaLpgJ/op4gNCg0KKirmiZjnm5ggKyDmgqzlgZzvvIjkuIDnuqfvvIkqKu+8mum8oOagh+enu+WIsOWbvuagh+S4iu+8jOS4gOWPpeivneivtOa4heeKtuaAge+8jOS4jemTuuaVsOaNruOAgg0KYGBgDQrwn4WQICAgIOKGkiAg5oKs5YGc77ya8J+foiDpqbHliqjmraPluLggwrcgNjBIeiDCtyDml6DmjonpqbHliqgNCiAgICAgICAgICAgIOaIlu+8mvCflLQg5qOA5rWL5YiwIDIg5qyh5o6J6amx5Yqo77yM5pyA6L+RIDE4OjM0DQpgYGANCg0KKiror6bmg4XpnaLmnb/vvIjkuoznuqfvvIkqKu+8muW3puS+p+WvvOiIqiArIOWPs+S+p+WGheWuue+8jOeCueWHu+Wbvuagh+aJjeWxleW8gOWujOaVtOaVsOaNruS4juWOhuWPsuOAgg0KYGBgDQrilIzilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilKzilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilJANCuKUgiDmpoLop4ggICAgICAgIOKUgiDnirbmgIEg8J+foiDmraPluLggIDEwMC8xMDAg4pSCDQrilIIg5bSp5rqD5Y6G5Y+yICAgIOKUgiBSWCA1ODAgMjA0OFNQIMK3IDMxLjAg4pSCDQrilIIg5LiA6ZSu5L+u5aSNICAgIOKUgiDinJMg6amx5Yqo5a2Y5ZyoICDinJMg5Yi35paw546HIOKUgg0K4pSCIOiuvue9riAgICAgICAg4pSCIOKTmCDogIHljaHmj5DnpLrvvIjkuI3lvbHlk43vvIkg4pSCDQrilJTilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilLTilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilJgNCmBgYA0KDQojIyDmlK/mjIHmmL7ljaHlnovlj7cNCg0K6KaG55uWKirmiYDmnIkgQU1EIFJhZGVvbiDni6znq4vmmL7ljaEqKu+8jOaMieWPkeW4g+aXtumXtOWAkuW6j+aOkuWIl++8iOaWsCDihpIg6ICB77yJ44CC5p625p6E5piv5Yik5pat56iz5a6a5oCn6aOO6Zmp55qE6YeN6KaB5L6d5o2u44CCDQoNCnwg57O75YiXIHwg5Luj6KGo5Z6L5Y+3IHwg5p625p6EIHwg5Y+R5biD5pe26Ze0IHwg5a6e5rWLIHwNCnwtLS18LS0tfC0tLXwtLS18LS0tfA0KfCBSWCA5MDAwIHwgUlggOTA3MCBYVCAvIDkwNzAgLyA5MDcwIEdSRSB8IFJETkEgNCB8IDIwMjUtMDMgfCDigJQgfA0KfCBSWCA3MDAwIHwgUlggNzkwMCBYVFggLyBYVCAvIEdSReOAgTc4MDAgWFTjgIE3NzAwIFhU44CBNzYwMCB8IFJETkEgMyB8IDIwMjItMTIgfCDigJQgfA0KfCBSWCA2MDAwIHwgUlggNjkwMCBYVOOAgTY4MDAgWFTjgIE2NzAwIFhU44CBNjYwMCBYVOOAgTY2MDDjgIE2NTAwIFhUIHwgUkROQSAyIHwgMjAyMC0xMSB8IOKAlCB8DQp8IFJYIDUwMDAgfCBSWCA1NzAwIFhU44CBNTcwMOOAgTU2MDAgWFTjgIE1NTAwIFhUIHwgUkROQSB8IDIwMTktMDcgfCDigJQgfA0KfCBSYWRlb24gVklJIHwgUmFkZW9uIFZJSSB8IEdDTiA1IHwgMjAxOS0wMiB8IOKAlCB8DQp8IFJYIFZlZ2EgfCBWZWdhIDY0IC8gNTbjgIFWZWdhIEZyb250aWVyIEVkaXRpb24gfCBHQ04gNSB8IDIwMTctMDggfCDigJQgfA0KfCBSWCA1MDAgfCBSWCA1OTDjgIEqKlJYIDU4MCAvIDU4MCAyMDQ4U1AqKuOAgTU3MOOAgTU2MOOAgTU1MCB8IEdDTiA0IChQb2xhcmlzKSB8IDIwMTctMDQgfCDinIUg6YCa6L+HIHwNCnwgUlggNDAwIHwgUlggNDgw44CBNDcw44CBNDYwIHwgR0NOIDQgKFBvbGFyaXMpIHwgMjAxNi0wNiB8IOKAlCB8DQp8IFI5IEZ1cnkgfCBGdXJ5IFggLyBGdXJ5IC8gTmFubyB8IEdDTiAzIHwgMjAxNS0wNiB8IOKAlCB8DQp8IFI5IDMwMCB8IFI5IDM5MFggLyAzOTAgLyAzODBYIC8gMzgwIHwgR0NOIDMgfCAyMDE1LTA2IHwg4oCUIHwNCnwgUjkgMjAwIHwgUjkgMjkwWCAvIDI5MCAvIDI4MFggLyAyNzBYIHwgR0NOIDIgfCAyMDEzLTEwIHwg4oCUIHwNCnwgUjcgLyBSNSB8IFI3IDM3MCAvIDM2MCAvIDI2MFjjgIFSNSDns7vliJcgfCBHQ04gMS0yIHwgMjAxMy0yMDE0IHwg4oCUIHwNCnwgSEQgODAwMC83MDAwIHwgSEQgNzk3MCAvIDc5NTAgLyA3ODcwIC8gNzg1MCAvIDc3NzAgfCBHQ04gMSB8IDIwMTEtMjAxMiB8IOKAlCB8DQoNCj4g6KGo5LitIuWPkeW4g+aXtumXtCLkuLrns7vliJfpppblj5Hml7bpl7TvvJvlkIzkuIDns7vliJflhoXkuI3lkIzlnovlj7fkuIrluILml7bpl7TnlaXmnInlt67lvILjgIIi5a6e5rWLIuWIlyDinIUg6KGo56S66K+l5Z6L5Y+35pyJ55So5oi35Y+N6aaI5bel5YW35Zyo5YW25LiK5q2j5bi46L+Q6KGM44CCDQoNCiMjIOWunua1i+WPjemmiOS4juetlOiwouWQjeWNlQ0KDQrlt6XlhbflnKjmm7TlpJrlnovlj7fkuIrot5HpgJrvvIzpnaDlpKflrrblj43ppojjgIIqKuWmguaenOS9oOeahOaYvuWNoemAmui/h+S6huiHquajgO+8jOasoui/juWRiuivieaIkSoq4oCU4oCU5Z6L5Y+3ICsg57O757uf54mI5pysICsg6amx5Yqo54mI5pys5Y2z5Y+v44CCDQoNCumAmui/h+WPjemmiOeahOWei+WPt+S8muabtOaWsOWIsOS4iuihqCLlrp7mtYsi5YiX77yM5Y+N6aaI6ICF5bCG6L+b5YWl5LiL5pa555qE562U6LCi5ZCN5Y2V77yI5Y+v6YCJ5Yy/5ZCN5oiW572y5ZCN77yJ44CCDQoNCiMjIyDlt7LpgJrov4flrp7mtYsNCg0KfCDmmL7ljaHlnovlj7cgfCDns7vnu58gfCDpqbHliqjniYjmnKwgfCDlj43ppojogIUgfA0KfC0tLXwtLS18LS0tfC0tLXwNCnwgUlggNTgwIDIwNDhTUCB8IFdpbmRvd3MgMTAgNjTkvY0gfCAzMS4wLjIxOTI0LjYxIHwg6aG555uu5L2c6ICFIHwNCg0KIyMjIOetlOiwouWQjeWNlQ0KDQotIFJYIDU4MCAyMDQ4U1Ag4oCU4oCUIOmhueebruS9nOiAhe+8iOmmluS4quWunua1i+mAmui/h++8iQ0KDQpf562J5b6F5L2g55qE5Z6L5Y+35Yqg5YWl4oCm4oCmXw0KDQo+IOWPjemmiOaWueW8j++8muaPkCBHaXRIdWIgSXNzdWUg5oiW5Zyo6aG555uu6K6o6K665Yy655WZ6KiA44CC5L+h5oGv5Y+q55So5LqO5pu05paw5YW85a655oCn6KGo5qC844CCDQoNCiMjIyDlhbPkuo7pqbHliqjniYjmnKwNCg0K5bel5YW3Kirlj6rlgZrmj5DnpLrvvIzkuI3lgZrnu53lr7nmjqjojZAqKu+8mg0KDQotIOKchSDmo4DmtYvpqbHliqjmmK/lkKYqKuWtmOWcqCoq77yI57y65aSx5Y2z5Yik5a6a5byC5bi477yJDQotIOKEue+4jyDoi6XlvZPliY3pqbHliqgqKumdnuacgOaWsOeJiCoq5oiWKirpnZ7nqLPlrprliIbmlK8qKu+8jOe7meWHuuS/oeaBr+aAp+aPkOekuu+8jOeUseS9oOiHquihjOWGs+WumuaYr+WQpuabtOaWsA0KLSDimqDvuI8g6ICB5Y2h77yIR0NOIC8gUG9sYXJpcyDmnrbmnoTvvInlnKjpg6jliIbmlrDpqbHliqjliIbmlK/kuIrlj6/og73lh7rnjrDnqLPlrprmgKfpl67popjvvIzlt6XlhbfkvJrnu5PlkIjltKnmuoPljoblj7Lmj5DnpLrpo47pmakNCg0KPiDor7TmmI7vvJpBTUQg5a6Y572R5pi+56S6IFJYIDU4MCDlnKggV2luZG93cyAxMC8xMSDkuIvmnIDmlrDpqbHliqjkuLogQWRyZW5hbGluIDI2LjUuMu+8iDIwMjYtMDXvvInvvJsyMi42LjEg5pivIFdpbmRvd3MgNyDnmoTmnIDlkI7kuIDniYjjgILkuI3lkIzns7vnu58v5p625p6E55qE6YCC55So54mI5pys5LiN5ZCM77yM5Zug5q2k5pys5bel5YW35LiN5YaZ5q27IuW/hemhu+WbnumAgOWIsOafkOeJiOacrCLjgIINCg0KIyMg5b+r6YCf5byA5aeLDQoNCj4g6aG555uu5bey5LuOIE9wZW5TcGVjIOinhOWIkui/m+WFpeWunueOsOmYtuaute+8jOaguOW/g+WKn+iDve+8iOiHquajgCAvIOW0qea6g+WOhuWPsiAvIOiviuaWreWMhe+8ieW3sumAmui/h+e8luivkeS4juWNleWFg+a1i+ivleOAguinhOiMg+aWh+aho+ingSBgb3BlbnNwZWMvY2hhbmdlcy9hbWQtZHJpdmVyLWd1YXJkL2DjgIINCg0KYGBgYmFzaA0KIyDluLjpqbvov5DooYzvvIjmiZjnm5jvvIkNCkFNRERyaXZlckd1YXJkLmV4ZSAtLXRyYXkNCg0KIyDljZXmrKHoh6rmo4DvvIjovpPlh7rnu5PorrogKyDmiqXlkYrvvIkNCkFNRERyaXZlckd1YXJkLmV4ZSAtLWNoZWNrDQoNCiMg5LiA6ZSu5a+85Ye66K+K5pat5YyF5Yiw5qGM6Z2i77yI5Y+N6aaI6Zeu6aKY5pe255So77yJDQpBTUREcml2ZXJHdWFyZC5leGUgLS1leHBvcnQtZGlhZw0KYGBgDQoNCuaJmOebmOWPs+mUruiPnOWNleS5n+aPkOS+m+OAjOaJk+W8gOmdouadv+OAjeOAjOeri+WNs+iHquajgOOAjeOAjOWvvOWHuuiviuaWreWMheOAjeOAjOmAgOWHuuOAjeOAgg0KDQrmm7Tor6bnu4bnmoTml6XluLjmk43kvZzvvIjnu5PmnpzmgI7kuYjnnIvjgIHoj5zljZXkuI7pnaLmnb/jgIHor4rmlq3ljIXlj43ppojjgIHkv67lpI3lm57mu5rmraXpqqTjgIHluLjop4Hpl67popjvvInop4EgKipb5pON5L2c5omL5YaMXShkb2NzL+aTjeS9nOaJi+WGjC5tZCkqKuOAgg0KDQojIyDmioDmnK/moIgNCg0KLSBDIyAuTkVU77yIV2luRm9ybXMvV1BG77yJ4oCU4oCU5Y6f55Sf6K6/6ZeuIFdNSeOAgeS6i+S7tuaXpeW/l+OAgeazqOWGjOihqOOAgeezu+e7n+aJmOebmA0KLSBTUUxpdGXigJTigJTmnKzlnLDltKnmuoPljoblj7LlrZjlgqgNCi0g5LuFIFdpbmRvd3MgMTAvMTHvvIzmlbDmja7nuq/mnKzlnLDjgIHml6DpgaXmtYvvvJvlj6rmnInkvaDkuLvliqjngrnjgIzku44gQU1EIOWumOe9keS4i+i9vempseWKqOOAjeaXtuaJjeS8muaJk+W8gOa1j+iniOWZqA0KDQojIyDnm7jlhbPpobnnm64NCg0KfCDpobnnm64gfCDor7TmmI4gfA0KfC0tLXwtLS18DQp8IFtCYXR0ZXJ5SHViXShodHRwczovL2dpdGh1Yi5jb20va3Jpc2dmeDkvV2lyZWxlc3MtRGV2aWNlLUJhdHRlcnktTW9uaXRvcikgfCDku7vliqHmoI/mmL7npLrml6Dnur/lpJborr7nlLXph4/vvIzmnKzpobnnm67nmoTkuqTkupLlj4LogIMgfA0KfCBbUmFkZW9uIEdQVSBEZXRlY3RpdmVdKGh0dHBzOi8vZ2l0aHViLmNvbS9HUFVPcGVuLVRvb2xzL3JhZGVvbl9ncHVfZGV0ZWN0aXZlKSB8IEFNRCDlrpjmlrkgVERSIOWIhuaekOW3peWFt++8iOS7heaWsOWNoeOAgemdouWQkeW8gOWPkeiAhe+8iSB8DQp8IFtHUFUtQ3Jhc2gtQ2hlY2tlcl0oaHR0cHM6Ly9naXRodWIuY29tL0pvbkRvdEV4ZS9HUFUtQ3Jhc2gtQ2hlY2tlcikgfCBQb3dlclNoZWxsIOS6i+S7tuaXpeW/lyBURFIg5omr5o+PIHwNCnwgW0FNRERyaXZlck1hbmFnZXJdKGh0dHBzOi8vZ2l0aHViLmNvbS9vMkNsb3VkLWZyL0FNRERyaXZlck1hbmFnZXIpIHwgQyMg6amx5Yqo54mI5pys5p+l55yL5LiO5Y246L29IHwNCg0KIyMg6K645Y+vDQoNCk1JVA0K
+# AMD Driver Guard（AMD 驱动守护）
+
+> **让 Windows 下的 AMD 显卡不掉驱动、稳定运行。**
+
+一个面向普通用户的 AMD 显卡守护工具。它在系统托盘里安静运行，实时捕获驱动超时（TDR）崩溃，记录崩溃历史，并提供可回滚的修复引导。参考 BatteryHub 的极简交互——平时不打扰，需要时一眼看清。
+
+## 怎么用
+
+### 下载
+
+到本仓库的 **[Releases 页面](../../releases)** 下载最新版附件 **`AmdDriverGuard-v0.9.3-win-x64.zip`**（约 700 MB）。压缩包里有两样东西：
+
+```
+AmdDriverGuard.exe                         ← 主程序（免安装、内置运行环境）
+resources/drivers/whql-amd-software-...exe  ← AMD 官网 RX 580 驱动 26.12.1（623 MB）
+```
+
+**请把整个压缩包解压到同一个文件夹**，不要只把 exe 拖出来——驱动安装器就在旁边的 `resources/drivers` 里，「一键修复 → 重装驱动」会直接调用它，不需要再上网找。仅支持 Windows 10/11 64 位。
+
+### 运行
+
+双击解压后的 `AmdDriverGuard.exe` 即可，程序会缩到右下角托盘，平时安静不弹窗。
+
+- **看状态**：鼠标移到托盘 🅐 图标，一句话告诉你「驱动正常」还是「驱动异常」；图标绿=正常、黄=提示、红=异常。
+- **看详情**：双击图标打开面板，默认停在「概览」——状态、健康分、显卡、检测明细一屏看完；点检测明细任意一行，下方展开该项的说明与建议。
+- **右键菜单**：「立即自检」（弹气泡告知结果）、「打开面板」、「导出诊断包」（反馈问题时用）、「退出」。
+- **崩溃历史 / 一键修复**：面板左侧切换。历史按驱动版本聚合，看清哪版最稳；修复项各自独立执行、可备份回滚，需要管理员权限时会自动弹授权。
+- **防复发模式**：在「一键修复」点一次「启用自动防复发」，之后每小时静默检查设备错误码和刷新率；发现无声掉驱动就用 `resources/drivers` 里的本地驱动静默重装，下一轮自动复检。点「关闭」即删除计划任务。
+
+完整日常操作（结果怎么看、修复步骤、常见问题）见 **[操作手册](docs/操作手册.md)**。
+
+## 为什么做这个
+
+AMD 显卡（尤其是老卡）长期饱受"掉驱动"困扰：游戏中突然黑屏、画面冻结、驱动重置提示。这个问题有两个现状：
+
+- **AMD 官方诊断工具（Radeon GPU Detective）只支持 RX 6000/7000 新卡**，老卡用户被排除在外；
+- 一次性自检会漏掉偶发崩溃——检查的那一瞬间往往是"正常"的，崩溃记录却躺在事件日志里。
+
+本项目把"抽样自检"升级为"常驻取证 + 崩溃历史 + 修复引导"，填补这个空白。
+
+### 一次真实诊断：锁了 WU 也会"掉驱动"
+
+2026-12-03 本机实测，WU 锁一直是开启状态（`ExcludeWUDriversInQualityUpdate = 1`），但自检仍判异常。证据链如下：
+
+```mermaid
+flowchart LR
+A[17:38 自检异常] --> B[驱动 31.0.21924.61 存在]
+B --> C[设备管理器错误码 31]
+C --> D[TDR 事件 0 次]
+D --> E[SetupAPI: 0x1f CM_PROB_FAILED_ADD / 0xc0000001]
+E --> F[结论：不是 WU 覆盖，而是驱动包未能加载设备]
+F --> G[18:08 本地安装 26.12.1 后恢复]
+```
+
+也就是说，这类"无声掉驱动"和 WU 自动更新无关，不能靠锁 WU 解决；正确做法是用本地随附驱动重新安装。工具已把「一键修复 → 重装驱动」改成**优先调用 `resources/drivers` 里的驱动**。
+
+## 功能
+
+- 🛡️ **托盘常驻**：右下角 A 字母图标（AMD 标识），绿/黄/红三色显示健康状态，零数据常驻、不打扰
+- 🔍 **实时捕获 TDR**：订阅系统事件日志，掉驱动时立刻记下时间与驱动名，不再漏掉偶发崩溃
+- 📊 **崩溃历史**：本地保存每次崩溃，按驱动版本聚合统计，看清哪版驱动最稳
+- 🔧 **修复引导**：锁定驱动防 WU 覆盖、DDU 清理引导，所有系统修改可备份、可回滚
+- 🤖 **防复发闭环**：一次授权安装高权限计划任务，设备错误码/刷新率异常时自动用本地驱动静默重装，重启后自动复检；可随时关闭
+- 📄 **详细报告**：控制台给结论，文件留完整日志，结果状态写进文件名
+- 📦 **一键诊断包**：右键托盘「导出诊断包」（或 `--export-diag`），把环境摘要、崩溃历史、运行日志、自检报告打成 zip 放桌面，反馈问题时直接发这个文件，路径自动脱敏
+- 🌐 **多语言**：中文 / 英文
+- 🖥️ **单实例**：重复双击不会多开，自动把已有面板调到前台
+
+## 界面速览
+
+**托盘 + 悬停（一级）**：鼠标移到图标上，一句话说清状态，不铺数据。
+```
+🅐    →  悬停：🟢 驱动正常 · 60Hz · 无掉驱动
+            或：🔴 检测到 2 次掉驱动，最近 18:34
+```
+
+**详情面板（二级）**：左侧导航 + 右侧内容，点击图标才展开完整数据与历史。
+```
+┌─────────────┬────────────────────┐
+│ 概览        │ 状态 🟢 正常  100/100 │
+│ 崩溃历史    │ RX 580 2048SP · 31.0 │
+│ 一键修复    │ ✓ 驱动存在  ✓ 刷新率 │
+│ 设置        │ ⓘ 老卡提示（不影响） │
+└─────────────┴────────────────────┘
+```
+
+## 支持显卡型号
+
+覆盖**所有 AMD Radeon 独立显卡**，按发布时间倒序排列（新 → 老）。架构是判断稳定性风险的重要依据。
+
+| 系列 | 代表型号 | 架构 | 发布时间 | 实测 |
+|---|---|---|---|---|
+| RX 9000 | RX 9070 XT / 9070 / 9070 GRE | RDNA 4 | 2025-03 | — |
+| RX 7000 | RX 7900 XTX / XT / GRE、7800 XT、7700 XT、7600 | RDNA 3 | 2022-12 | — |
+| RX 6000 | RX 6900 XT、6800 XT、6700 XT、6600 XT、6600、6500 XT | RDNA 2 | 2020-11 | — |
+| RX 5000 | RX 5700 XT、5700、5600 XT、5500 XT | RDNA | 2019-07 | — |
+| Radeon VII | Radeon VII | GCN 5 | 2019-02 | — |
+| RX Vega | Vega 64 / 56、Vega Frontier Edition | GCN 5 | 2017-08 | — |
+| RX 500 | RX 590、**RX 580 / 580 2048SP**、570、560、550 | GCN 4 (Polaris) | 2017-04 | ✅ 通过 |
+| RX 400 | RX 480、470、460 | GCN 4 (Polaris) | 2016-06 | — |
+| R9 Fury | Fury X / Fury / Nano | GCN 3 | 2015-06 | — |
+| R9 300 | R9 390X / 390 / 380X / 380 | GCN 3 | 2015-06 | — |
+| R9 200 | R9 290X / 290 / 280X / 270X | GCN 2 | 2013-10 | — |
+| R7 / R5 | R7 370 / 360 / 260X、R5 系列 | GCN 1-2 | 2013-2014 | — |
+| HD 8000/7000 | HD 7970 / 7950 / 7870 / 7850 / 7770 | GCN 1 | 2011-2012 | — |
+
+> 表中"发布时间"为系列首发时间；同一系列内不同型号上市时间略有差异。"实测"列 ✅ 表示该型号有用户反馈工具在其上正常运行。
+
+## 实测反馈与答谢名单
+
+工具在更多型号上跑通，靠大家反馈。**如果你的显卡通过了自检，欢迎告诉我**——型号 + 系统版本 + 驱动版本即可。
+
+通过反馈的型号会更新到上表"实测"列，反馈者将进入下方的答谢名单（可选匿名或署名）。
+
+### 已通过实测
+
+| 显卡型号 | 系统 | 驱动版本 | 反馈者 |
+|---|---|---|---|
+| RX 580 2048SP | Windows 10 64位 | 31.0.21924.61 | 项目作者 |
+
+### 答谢名单
+
+- RX 580 2048SP —— 项目作者（首个实测通过）
+
+_等待你的型号加入……_
+
+> 反馈方式：提 GitHub Issue 或在项目讨论区留言。信息只用于更新兼容性表格。
+
+### 关于驱动版本
+
+工具**只做提示，不做绝对推荐**：
+
+- ✅ 检测驱动是否**存在**（缺失即判定异常）
+- ℹ️ 若当前驱动**非最新版**或**非稳定分支**，给出信息性提示，由你自行决定是否更新
+- ⚠️ 老卡（GCN / Polaris 架构）在部分新驱动分支上可能出现稳定性问题，工具会结合崩溃历史提示风险
+
+> 说明：AMD 官网显示 RX 580 在 Windows 10/11 下最新驱动为 Adrenalin 26.5.2（2026-05）；22.6.1 是 Windows 7 的最后一版。不同系统/架构的适用版本不同，因此本工具不写死"必须回退到某版本"。
+
+## 快速开始
+
+> 项目已从 OpenSpec 规划进入实现阶段，核心功能（自检 / 崩溃历史 / 诊断包）已通过编译与单元测试。规范文档见 `openspec/changes/amd-driver-guard/`。
+
+```bash
+# 常驻运行（托盘）
+AMDDriverGuard.exe --tray
+
+# 单次自检（输出结论 + 报告）
+AMDDriverGuard.exe --check
+
+# 一键导出诊断包到桌面（反馈问题时用）
+AMDDriverGuard.exe --export-diag
+```
+
+托盘右键菜单也提供「打开面板」「立即自检」「导出诊断包」「退出」。
+
+更详细的日常操作（结果怎么看、菜单与面板、诊断包反馈、修复回滚步骤、常见问题）见 **[操作手册](docs/操作手册.md)**。
+
+## 技术栈
+
+- C# .NET（WinForms/WPF）——原生访问 WMI、事件日志、注册表、系统托盘
+- SQLite——本地崩溃历史存储
+- 仅 Windows 10/11，数据纯本地、无遥测；只有你主动点「从 AMD 官网下载驱动」时才会打开浏览器
+
+## 相关项目
+
+| 项目 | 说明 |
+|---|---|
+| [BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor) | 任务栏显示无线外设电量，本项目的交互参考 |
+| [Radeon GPU Detective](https://github.com/GPUOpen-Tools/radeon_gpu_detective) | AMD 官方 TDR 分析工具（仅新卡、面向开发者） |
+| [GPU-Crash-Checker](https://github.com/JonDotExe/GPU-Crash-Checker) | PowerShell 事件日志 TDR 扫描 |
+| [AMDDriverManager](https://github.com/o2Cloud-fr/AMDDriverManager) | C# 驱动版本查看与卸载 |
+
+## 许可
+
+MIT

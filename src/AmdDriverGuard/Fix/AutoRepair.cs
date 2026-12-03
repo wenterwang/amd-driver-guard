@@ -1,1 +1,313 @@
-dXNpbmcgU3lzdGVtLkRpYWdub3N0aWNzOwp1c2luZyBTeXN0ZW0uU2VjdXJpdHk7CnVzaW5nIFN5c3RlbS5UZXh0Owp1c2luZyBTeXN0ZW0uVGV4dC5Kc29uOwp1c2luZyBBbWREcml2ZXJHdWFyZC5Db25maWc7CnVzaW5nIEFtZERyaXZlckd1YXJkLkRldGVjdGlvbjsKdXNpbmcgQW1kRHJpdmVyR3VhcmQuTG9nZ2luZzsKCm5hbWVzcGFjZSBBbWREcml2ZXJHdWFyZC5GaXg7CgovLy8gPHN1bW1hcnk+Ci8vLyDpmLLlpI3lj5Hpl63njq/vvJrpq5jmnYPpmZDorqHliJLku7vliqHmr4/lsI/ml7bmo4Dmn6XigJzml6Dlo7DmjonpqbHliqjigJ3nibnlvoHvvIzlvILluLjml7bnlKjmnKzlnLDpqbHliqjpnZnpu5jph43oo4XjgIIKLy8vIOWPquWcqOiuvuWkh+mUmeivr+eggeaIluWIt+aWsOeOh+S4ouWkseaXtuinpuWPke+8m+S4jei/vempseWKqOeJiOacrO+8jOS4jeiHquWKqOaUueeUqOaIt+S4u+WKqOWNh+e6p+eahOeJiOacrOOAggovLy8gPC9zdW1tYXJ5PgpwdWJsaWMgc3RhdGljIGNsYXNzIEF1dG9SZXBhaXIKewogICAgcHVibGljIGNvbnN0IHN0cmluZyBUYXNrTmFtZSA9IEAiQU1ELURyaXZlci1HdWFyZC1BdXRvUmVwYWlyIjsKICAgIHB1YmxpYyBjb25zdCBzdHJpbmcgTXV0ZXhOYW1lID0gQCJMb2NhbFxBTUQtRHJpdmVyLUd1YXJkLUF1dG9SZXBhaXIiOwogICAgcHJpdmF0ZSBjb25zdCBzdHJpbmcgU3RhdGVGaWxlTmFtZSA9ICJhdXRvcmVwYWlyLXN0YXRlLmpzb24iOwogICAgcHJpdmF0ZSBjb25zdCBpbnQgTWF4QXR0ZW1wdHNQZXJEYXkgPSAzOwoKICAgIHByaXZhdGUgc2VhbGVkIGNsYXNzIFN0YXRlCiAgICB7CiAgICAgICAgcHVibGljIHN0cmluZyBMYXN0QXR0ZW1wdERhdGUgeyBnZXQ7IHNldDsgfSA9IHN0cmluZy5FbXB0eTsKICAgICAgICBwdWJsaWMgaW50IEF0dGVtcHRzVG9kYXkgeyBnZXQ7IHNldDsgfQogICAgICAgIHB1YmxpYyBib29sIFBlbmRpbmdWZXJpZnkgeyBnZXQ7IHNldDsgfQogICAgICAgIHB1YmxpYyBEYXRlVGltZT8gTGFzdEF0dGVtcHQgeyBnZXQ7IHNldDsgfQogICAgfQoKICAgIC8vLyA8c3VtbWFyeT7nuq/liKTlrprvvIzkvr/kuo7ljZXmtYvvvJrorr7lpIflvILluLjjgIHml6AgQU1EIOaYvuWNoeOAgeWIt+aWsOeOh+S4ouWkseS7u+S4gOaIkOeri+WNs+mcgOimgeS/ruWkjeOAgjwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgKGJvb2wgbmVlZHNSZXBhaXIsIHN0cmluZyByZWFzb24pIE5lZWRzUmVwYWlyKAogICAgICAgIGJvb2wgZGV2aWNlT2ssIHN0cmluZyBkZXZpY2VEZXRhaWwsIGJvb2wgYW1kUHJlc2VudCwgaW50IHJlZnJlc2hSYXRlLCBpbnQgbWluUmVmcmVzaFJhdGUpCiAgICB7CiAgICAgICAgaWYgKCFkZXZpY2VPaykgcmV0dXJuICh0cnVlLCBkZXZpY2VEZXRhaWwpOwogICAgICAgIGlmICghYW1kUHJlc2VudCkgcmV0dXJuICh0cnVlLCAi5pyq5qOA5rWL5YiwIEFNRCDmmL7ljaEiKTsKICAgICAgICBpZiAocmVmcmVzaFJhdGUgPCBtaW5SZWZyZXNoUmF0ZSkgcmV0dXJuICh0cnVlLCAkIuWIt+aWsOeOhyB7cmVmcmVzaFJhdGV9SHogPCB7bWluUmVmcmVzaFJhdGV9SHoiKTsKICAgICAgICByZXR1cm4gKGZhbHNlLCAi6K6+5aSH5LiO5Yi35paw546H5q2j5bi4Iik7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5Puecn+Wunuezu+e7n+WIpOWumuOAguaUvuWIsOe6v+eoi+axoOaJp+ihjO+8jOmBv+WFjSBTVEEg57q/56iL5LiK55qEIFdNSSDmrbvplIHjgII8L3N1bW1hcnk+CiAgICBwcml2YXRlIHN0YXRpYyAoYm9vbCBuZWVkc1JlcGFpciwgc3RyaW5nIHJlYXNvbikgRXZhbHVhdGUoQXBwQ29uZmlnIGNvbmZpZykKICAgIHsKICAgICAgICB2YXIgcHJvYmUgPSBuZXcgV2luZG93c1N5c3RlbVByb2JlKCk7CiAgICAgICAgdmFyIChkZXZpY2VPaywgZGV2aWNlRGV0YWlsKSA9IHByb2JlLkNoZWNrRGV2aWNlU3RhdHVzKCk7CiAgICAgICAgdmFyIGdwdSA9IG5ldyBXbWlHcHVJbmZvUHJvdmlkZXIoKS5HZXRBbGxHcHVzKCkuRmlyc3RPckRlZmF1bHQoZyA9PiBnLklzQW1kKTsKICAgICAgICByZXR1cm4gTmVlZHNSZXBhaXIoZGV2aWNlT2ssIGRldmljZURldGFpbCwgZ3B1IGlzIG5vdCBudWxsLAogICAgICAgICAgICBncHU/LlJlZnJlc2hSYXRlID8/IDAsIGNvbmZpZy5NaW5SZWZyZXNoUmF0ZSk7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuWuieijhS/mm7TmlrDpq5jmnYPpmZDorqHliJLku7vliqHvvJrnmbvlvZXml7YgKyDmr4/lsI/ml7blkITop6blj5HkuIDmrKHvvIzpmpDol4/ov5DooYzjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIChib29sIG9rLCBzdHJpbmcgbWVzc2FnZSkgSW5zdGFsbFRhc2soc3RyaW5nIGV4ZVBhdGgpCiAgICB7CiAgICAgICAgaWYgKCFXdURyaXZlckxvY2suSXNBZG1pbmlzdHJhdG9yKCkpCiAgICAgICAgICAgIHJldHVybiAoZmFsc2UsICLpnIDopoHnrqHnkIblkZjmnYPpmZDvvIzor7fpgJrov4fpnaLmnb/nmoQgVUFDIOaOiOadg+WFpeWPo+WQr+eUqCIpOwoKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIHZhciB1c2VyID0gU3lzdGVtLlNlY3VyaXR5LlByaW5jaXBhbC5XaW5kb3dzSWRlbnRpdHkuR2V0Q3VycmVudCgpLk5hbWU7CiAgICAgICAgICAgIHZhciBub3cgPSBEYXRlVGltZS5Ob3cuVG9TdHJpbmcoInl5eXktTU0tZGRUSEg6bW06c3MiKTsKICAgICAgICAgICAgdmFyIGNvbW1hbmQgPSBTZWN1cml0eUVsZW1lbnQuRXNjYXBlKCQiXCJ7ZXhlUGF0aH1cIiIpOwogICAgICAgICAgICB2YXIgdXNlcklkID0gU2VjdXJpdHlFbGVtZW50LkVzY2FwZSh1c2VyKTsKICAgICAgICAgICAgdmFyIHhtbCA9ICQiIiIKICAgICAgICAgICAgICAgIDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi0xNiI/PgogICAgICAgICAgICAgICAgPFRhc2sgdmVyc2lvbj0iMS40IiB4bWxucz0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93aW5kb3dzLzIwMDQvMDIvbWl0L3Rhc2siPgogICAgICAgICAgICAgICAgICA8UmVnaXN0cmF0aW9uSW5mbz4KICAgICAgICAgICAgICAgICAgICA8RGVzY3JpcHRpb24+QU1EIERyaXZlciBHdWFyZCDoh6rliqjpmLLlpI3lj5HvvJrmo4DmtYvml6Dlo7DmjonpqbHliqjlubbnlKjmnKzlnLDpqbHliqjkv67lpI08L0Rlc2NyaXB0aW9uPgogICAgICAgICAgICAgICAgICA8L1JlZ2lzdHJhdGlvbkluZm8+CiAgICAgICAgICAgICAgICAgIDxUcmlnZ2Vycz4KICAgICAgICAgICAgICAgICAgICA8TG9nb25UcmlnZ2VyPjxFbmFibGVkPnRydWU8L0VuYWJsZWQ+PC9Mb2dvblRyaWdnZXI+CiAgICAgICAgICAgICAgICAgICAgPFRpbWVUcmlnZ2VyPgogICAgICAgICAgICAgICAgICAgICAgPFN0YXJ0Qm91bmRhcnk+e25vd308L1N0YXJ0Qm91bmRhcnk+CiAgICAgICAgICAgICAgICAgICAgICA8RW5hYmxlZD50cnVlPC9FbmFibGVkPgogICAgICAgICAgICAgICAgICAgICAgPFJlcGV0aXRpb24+PEludGVydmFsPlBUMUg8L0ludGVydmFsPjxTdG9wQXREdXJhdGlvbkVuZD5mYWxzZTwvU3RvcEF0RHVyYXRpb25FbmQ+PC9SZXBldGl0aW9uPgogICAgICAgICAgICAgICAgICAgIDwvVGltZVRyaWdnZXI+CiAgICAgICAgICAgICAgICAgIDwvVHJpZ2dlcnM+CiAgICAgICAgICAgICAgICAgIDxQcmluY2lwYWxzPgogICAgICAgICAgICAgICAgICAgIDxQcmluY2lwYWwgaWQ9IkF1dGhvciI+CiAgICAgICAgICAgICAgICAgICAgICA8VXNlcklkPnt1c2VySWR9PC9Vc2VySWQ+CiAgICAgICAgICAgICAgICAgICAgICA8TG9nb25UeXBlPkludGVyYWN0aXZlVG9rZW48L0xvZ29uVHlwZT4KICAgICAgICAgICAgICAgICAgICAgIDxSdW5MZXZlbD5IaWdoZXN0QXZhaWxhYmxlPC9SdW5MZXZlbD4KICAgICAgICAgICAgICAgICAgICA8L1ByaW5jaXBhbD4KICAgICAgICAgICAgICAgICAgPC9QcmluY2lwYWxzPgogICAgICAgICAgICAgICAgICA8U2V0dGluZ3M+CiAgICAgICAgICAgICAgICAgICAgPE11bHRpcGxlSW5zdGFuY2VzUG9saWN5Pklnbm9yZU5ldzwvTXVsdGlwbGVJbnN0YW5jZXNQb2xpY3k+CiAgICAgICAgICAgICAgICAgICAgPERpc2FsbG93U3RhcnRJZk9uQmF0dGVyaWVzPmZhbHNlPC9EaXNhbGxvd1N0YXJ0SWZPbkJhdHRlcmllcz4KICAgICAgICAgICAgICAgICAgICA8U3RvcElmR29pbmdPbkJhdHRlcmllcz5mYWxzZTwvU3RvcElmR29pbmdPbkJhdHRlcmllcz4KICAgICAgICAgICAgICAgICAgICA8QWxsb3dIYXJkVGVybWluYXRlPnRydWU8L0FsbG93SGFyZFRlcm1pbmF0ZT4KICAgICAgICAgICAgICAgICAgICA8U3RhcnRXaGVuQXZhaWxhYmxlPnRydWU8L1N0YXJ0V2hlbkF2YWlsYWJsZT4KICAgICAgICAgICAgICAgICAgICA8UnVuT25seUlmTmV0d29ya0F2YWlsYWJsZT5mYWxzZTwvUnVuT25seUlmTmV0d29ya0F2YWlsYWJsZT4KICAgICAgICAgICAgICAgICAgICA8SWRsZVNldHRpbmdzPjxTdG9wT25JZGxlRW5kPmZhbHNlPC9TdG9wT25JZGxlRW5kPjxSZXN0YXJ0T25JZGxlPmZhbHNlPC9SZXN0YXJ0T25JZGxlPjwvSWRsZVNldHRpbmdzPgogICAgICAgICAgICAgICAgICAgIDxFbmFibGVkPnRydWU8L0VuYWJsZWQ+CiAgICAgICAgICAgICAgICAgICAgPEhpZGRlbj50cnVlPC9IaWRkZW4+CiAgICAgICAgICAgICAgICAgICAgPFJ1bk9ubHlJZklkbGU+ZmFsc2U8L1J1bk9ubHlJZklkbGU+CiAgICAgICAgICAgICAgICAgICAgPFdha2VUb1J1bj5mYWxzZTwvV2FrZVRvUnVuPgogICAgICAgICAgICAgICAgICAgIDxFeGVjdXRpb25UaW1lTGltaXQ+UFQzME08L0V4ZWN1dGlvblRpbWVMaW1pdD4KICAgICAgICAgICAgICAgICAgICA8UHJpb3JpdHk+NzwvUHJpb3JpdHk+CiAgICAgICAgICAgICAgICAgIDwvU2V0dGluZ3M+CiAgICAgICAgICAgICAgICAgIDxBY3Rpb25zIENvbnRleHQ9IkF1dGhvciI+CiAgICAgICAgICAgICAgICAgICAgPEV4ZWM+CiAgICAgICAgICAgICAgICAgICAgICA8Q29tbWFuZD57Y29tbWFuZH08L0NvbW1hbmQ+CiAgICAgICAgICAgICAgICAgICAgICA8QXJndW1lbnRzPi0tYXV0by1yZXBhaXI8L0FyZ3VtZW50cz4KICAgICAgICAgICAgICAgICAgICA8L0V4ZWM+CiAgICAgICAgICAgICAgICAgIDwvQWN0aW9ucz4KICAgICAgICAgICAgICAgIDwvVGFzaz4KICAgICAgICAgICAgICAgICIiIjsKCiAgICAgICAgICAgIHZhciB4bWxQYXRoID0gUGF0aC5Db21iaW5lKFBhdGguR2V0VGVtcFBhdGgoKSwgImFtZC1kcml2ZXItZ3VhcmQtYXV0b3JlcGFpci54bWwiKTsKICAgICAgICAgICAgRmlsZS5Xcml0ZUFsbFRleHQoeG1sUGF0aCwgeG1sLCBFbmNvZGluZy5Vbmljb2RlKTsKICAgICAgICAgICAgdmFyIHJlc3VsdCA9IFJ1blByb2Nlc3MoInNjaHRhc2tzLmV4ZSIsICQiL0NyZWF0ZSAvVE4gXCJ7VGFza05hbWV9XCIgL1hNTCBcInt4bWxQYXRofVwiIC9GIiwgbnVsbCwgNjAwMDApOwogICAgICAgICAgICBUcnlEZWxldGUoeG1sUGF0aCk7CiAgICAgICAgICAgIHJldHVybiByZXN1bHQuZXhpdENvZGUgPT0gMAogICAgICAgICAgICAgICAgPyAodHJ1ZSwgIuW3suWQr+eUqOiHquWKqOmYsuWkjeWPke+8mueZu+W9leWQjuWPiuavj+Wwj+aXtumdmem7mOajgOafpe+8jOW8guW4uOaXtueUqOacrOWcsOmpseWKqOS/ruWkjSIpCiAgICAgICAgICAgICAgICA6IChmYWxzZSwgJCLlkK/nlKjlpLHotKXvvJp7VHJpbShyZXN1bHQub3V0cHV0KX0iKTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbiBleCkKICAgICAgICB7CiAgICAgICAgICAgIHJldHVybiAoZmFsc2UsICQi5ZCv55So5aSx6LSl77yae2V4Lk1lc3NhZ2V9Iik7CiAgICAgICAgfQogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgKGJvb2wgb2ssIHN0cmluZyBtZXNzYWdlKSBVbmluc3RhbGxUYXNrKCkKICAgIHsKICAgICAgICBpZiAoIVd1RHJpdmVyTG9jay5Jc0FkbWluaXN0cmF0b3IoKSkKICAgICAgICAgICAgcmV0dXJuIChmYWxzZSwgIumcgOimgeeuoeeQhuWRmOadg+mZkO+8jOivt+mAmui/h+mdouadv+eahCBVQUMg5o6I5p2D5YWl5Y+j5YWz6ZetIik7CgogICAgICAgIHZhciByZXN1bHQgPSBSdW5Qcm9jZXNzKCJzY2h0YXNrcy5leGUiLCAkIi9EZWxldGUgL1ROIFwie1Rhc2tOYW1lfVwiIC9GIiwgbnVsbCwgNjAwMDApOwogICAgICAgIHJldHVybiByZXN1bHQuZXhpdENvZGUgPT0gMAogICAgICAgICAgICA/ICh0cnVlLCAi5bey5YWz6Zet6Ieq5Yqo6Ziy5aSN5Y+R77yI6K6h5YiS5Lu75Yqh5bey5Yig6Zmk77yM5pys5Zyw6amx5Yqo5paH5Lu25L+d55WZ77yJIikKICAgICAgICAgICAgOiAoZmFsc2UsICQi5YWz6Zet5aSx6LSl77yae1RyaW0ocmVzdWx0Lm91dHB1dCl9Iik7CiAgICB9CgogICAgcHVibGljIHN0YXRpYyBib29sIElzVGFza0luc3RhbGxlZCgpCiAgICB7CiAgICAgICAgdmFyIHJlc3VsdCA9IFJ1blByb2Nlc3MoInNjaHRhc2tzLmV4ZSIsICQiL1F1ZXJ5IC9UTiBcIntUYXNrTmFtZX1cIiIsIG51bGwsIDMwMDAwKTsKICAgICAgICByZXR1cm4gcmVzdWx0LmV4aXRDb2RlID09IDA7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PuiuoeWIkuS7u+WKoeWFpeWPo++8muajgOafpSDihpIg5L+u5aSNIOKGkiDlhpnlvoXlpI3mo4DmoIforrDvvJvkuIvkuIDova7pqozor4HlkI7muIXmoIforrDjgII8L3N1bW1hcnk+CiAgICBwdWJsaWMgc3RhdGljIGludCBSdW4oc3RyaW5nIGRhdGFEaXIsIEFwcENvbmZpZyBjb25maWcsIFJ1bnRpbWVMb2dnZXIgbG9nZ2VyKQogICAgewogICAgICAgIHVzaW5nIHZhciBtdXRleCA9IG5ldyBNdXRleCh0cnVlLCBNdXRleE5hbWUsIG91dCB2YXIgY3JlYXRlZE5ldyk7CiAgICAgICAgaWYgKCFjcmVhdGVkTmV3KQogICAgICAgIHsKICAgICAgICAgICAgbG9nZ2VyLkluZm8oIuiHquWKqOmYsuWkjeWPkSIsICLlt7LmnInlrp7kvovlnKjov5DooYzvvIzot7Pov4fmnKzova4iKTsKICAgICAgICAgICAgcmV0dXJuIDA7CiAgICAgICAgfQoKICAgICAgICB2YXIgc3RhdGUgPSBMb2FkU3RhdGUoZGF0YURpcik7CiAgICAgICAgdmFyIChuZWVkc1JlcGFpciwgcmVhc29uKSA9IFRhc2suUnVuKCgpID0+IEV2YWx1YXRlKGNvbmZpZykpLkdldEF3YWl0ZXIoKS5HZXRSZXN1bHQoKTsKCiAgICAgICAgaWYgKHN0YXRlLlBlbmRpbmdWZXJpZnkpCiAgICAgICAgewogICAgICAgICAgICBpZiAoIW5lZWRzUmVwYWlyKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBzdGF0ZS5QZW5kaW5nVmVyaWZ5ID0gZmFsc2U7CiAgICAgICAgICAgICAgICBTYXZlU3RhdGUoZGF0YURpciwgc3RhdGUpOwogICAgICAgICAgICAgICAgbG9nZ2VyLkluZm8oIuiHquWKqOmYsuWkjeWPkSIsICLlpI3mo4DpgJrov4fvvIzorr7lpIfkuI7liLfmlrDnjoflt7LmgaLlpI0iKTsKICAgICAgICAgICAgICAgIHJldHVybiAwOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGxvZ2dlci5XYXJuKCLoh6rliqjpmLLlpI3lj5EiLCAkIuWkjeajgOS7jeW8guW4uO+8mntyZWFzb259Iik7CiAgICAgICAgfQoKICAgICAgICBpZiAoIW5lZWRzUmVwYWlyKQogICAgICAgIHsKICAgICAgICAgICAgbG9nZ2VyLkluZm8oIuiHquWKqOmYsuWkjeWPkSIsICLmnKzova7mraPluLjvvIzml6DpnIDkv67lpI0iKTsKICAgICAgICAgICAgcmV0dXJuIDA7CiAgICAgICAgfQoKICAgICAgICB2YXIgdG9kYXkgPSBEYXRlVGltZS5Ob3cuVG9TdHJpbmcoInl5eXktTU0tZGQiKTsKICAgICAgICBpZiAoc3RhdGUuTGFzdEF0dGVtcHREYXRlICE9IHRvZGF5KQogICAgICAgIHsKICAgICAgICAgICAgc3RhdGUuTGFzdEF0dGVtcHREYXRlID0gdG9kYXk7CiAgICAgICAgICAgIHN0YXRlLkF0dGVtcHRzVG9kYXkgPSAwOwogICAgICAgIH0KICAgICAgICBpZiAoc3RhdGUuQXR0ZW1wdHNUb2RheSA+PSBNYXhBdHRlbXB0c1BlckRheSkKICAgICAgICB7CiAgICAgICAgICAgIGxvZ2dlci5XYXJuKCLoh6rliqjpmLLlpI3lj5EiLCAkIuS7iuaXpeW3suWwneivlSB7TWF4QXR0ZW1wdHNQZXJEYXl9IOasoeS7jeW8guW4uO+8jOWBnOatouiHquWKqOmHjeijheS7peWFjeWPjeWkjemHjeWQryIpOwogICAgICAgICAgICByZXR1cm4gMDsKICAgICAgICB9CgogICAgICAgIHZhciBpbnN0YWxsZXIgPSBEcml2ZXJJbnN0YWxsZXIuRmluZEJ1bmRsZWRJbnN0YWxsZXIoKTsKICAgICAgICBpZiAoaW5zdGFsbGVyIGlzIG51bGwpCiAgICAgICAgewogICAgICAgICAgICBsb2dnZXIuRXJyb3IoIuiHquWKqOmYsuWkjeWPkSIsICLmnKrmib7liLAgcmVzb3VyY2VzL2RyaXZlcnMg5Lit55qE5pys5Zyw6amx5Yqo5a6J6KOF5ZmoIik7CiAgICAgICAgICAgIHJldHVybiAxOwogICAgICAgIH0KCiAgICAgICAgc3RhdGUuQXR0ZW1wdHNUb2RheSsrOwogICAgICAgIHN0YXRlLkxhc3RBdHRlbXB0ID0gRGF0ZVRpbWUuTm93OwogICAgICAgIHN0YXRlLlBlbmRpbmdWZXJpZnkgPSB0cnVlOwogICAgICAgIFNhdmVTdGF0ZShkYXRhRGlyLCBzdGF0ZSk7CgogICAgICAgIGxvZ2dlci5XYXJuKCLoh6rliqjpmLLlpI3lj5EiLCAkIuinpuWPkeS/ruWkje+8mntyZWFzb25977yb5a6J6KOF5Zmo77yae2luc3RhbGxlcn0iKTsKICAgICAgICB2YXIgc2lsZW50T2sgPSBUcnlTaWxlbnRJbnN0YWxsKGluc3RhbGxlciwgZGF0YURpciwgbG9nZ2VyKTsKICAgICAgICBpZiAoIXNpbGVudE9rKQogICAgICAgIHsKICAgICAgICAgICAgbG9nZ2VyLldhcm4oIuiHquWKqOmYsuWkjeWPkSIsICLpnZnpu5jlronoo4XlpLHotKXvvIzlm57pgIDliLDlt7Lmj5DmnYPnmoTlj6/op4Hlronoo4XlkJHlr7wiKTsKICAgICAgICAgICAgdmFyIChvaywgbXNnKSA9IERyaXZlckluc3RhbGxlci5JbnN0YWxsRnJvbUxvY2FsKGluc3RhbGxlcik7CiAgICAgICAgICAgIGxvZ2dlci5JbmZvKCLoh6rliqjpmLLlpI3lj5EiLCAkIuWPr+ingeWuieijheWQkeWvvOWQr+WKqO+8mntva30ge21zZ30iKTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIDA7CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PgogICAgLy8vIOWwneivlSBBTUQg5a6Y5pa56Z2Z6buY5a6J6KOF77ya5YWIIC1leHRyYWN0IOino+WMhe+8jOWGjSBTZXR1cC5leGUgLUlOU1RBTEwgLUxPR+OAggogICAgLy8vIOS7u+S4gOatpeWksei0peWNs+i/lOWbniBmYWxzZe+8jOeUseiwg+eUqOaWueWbnumAgOWPr+ingeWQkeWvvOOAggogICAgLy8vIDwvc3VtbWFyeT4KICAgIHByaXZhdGUgc3RhdGljIGJvb2wgVHJ5U2lsZW50SW5zdGFsbChzdHJpbmcgaW5zdGFsbGVyLCBzdHJpbmcgZGF0YURpciwgUnVudGltZUxvZ2dlciBsb2dnZXIpCiAgICB7CiAgICAgICAgdmFyIGRyaXZlckRpciA9IFBhdGguR2V0RGlyZWN0b3J5TmFtZShpbnN0YWxsZXIpID8/IERyaXZlckluc3RhbGxlci5CdW5kbGVkRHJpdmVyc0RpcmVjdG9yeTsKICAgICAgICB2YXIgZXh0cmFjdFJvb3QgPSBQYXRoLkNvbWJpbmUoZHJpdmVyRGlyLCAiZXh0cmFjdGVkIik7CiAgICAgICAgRGlyZWN0b3J5LkNyZWF0ZURpcmVjdG9yeShleHRyYWN0Um9vdCk7CiAgICAgICAgdmFyIHN0YXJ0ZWQgPSBEYXRlVGltZS5Ob3cuQWRkTWludXRlcygtMik7CgogICAgICAgIHZhciBleHRyYWN0ID0gUnVuUHJvY2VzcyhpbnN0YWxsZXIsICItZXh0cmFjdCIsIGRyaXZlckRpciwgMzAwMDAwKTsKICAgICAgICBpZiAoZXh0cmFjdC5leGl0Q29kZSAhPSAwICYmICFEaXJlY3RvcnkuRXhpc3RzKFBhdGguQ29tYmluZShkcml2ZXJEaXIsICJQYWNrYWdlcyIpKSkKICAgICAgICB7CiAgICAgICAgICAgIGxvZ2dlci5XYXJuKCLoh6rliqjpmLLlpI3lj5EiLCAkIumdmem7mOino+WMheWksei0pe+8mntUcmltKGV4dHJhY3Qub3V0cHV0KX0iKTsKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgIH0KCiAgICAgICAgdmFyIGNhbmRpZGF0ZXMgPSBEaXJlY3RvcnkuRW51bWVyYXRlRmlsZXMoZXh0cmFjdFJvb3QsICJTZXR1cC5leGUiLCBTZWFyY2hPcHRpb24uQWxsRGlyZWN0b3JpZXMpOwogICAgICAgIGlmIChEaXJlY3RvcnkuRXhpc3RzKEAiQzpcQU1EIikpCiAgICAgICAgICAgIGNhbmRpZGF0ZXMgPSBjYW5kaWRhdGVzLkNvbmNhdChEaXJlY3RvcnkuRW51bWVyYXRlRmlsZXMoQCJDOlxBTUQiLCAiU2V0dXAuZXhlIiwgU2VhcmNoT3B0aW9uLkFsbERpcmVjdG9yaWVzKSk7CgogICAgICAgIHZhciBzZXR1cCA9IGNhbmRpZGF0ZXMKICAgICAgICAgICAgLldoZXJlKGYgPT4gRmlsZS5HZXRMYXN0V3JpdGVUaW1lKGYpID49IHN0YXJ0ZWQpCiAgICAgICAgICAgIC5PcmRlckJ5RGVzY2VuZGluZyhGaWxlLkdldExhc3RXcml0ZVRpbWUpCiAgICAgICAgICAgIC5GaXJzdE9yRGVmYXVsdCgpOwogICAgICAgIGlmIChzZXR1cCBpcyBudWxsKQogICAgICAgIHsKICAgICAgICAgICAgbG9nZ2VyLldhcm4oIuiHquWKqOmYsuWkjeWPkSIsICLop6PljIXlkI7mnKrmib7liLAgU2V0dXAuZXhlIik7CiAgICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CgogICAgICAgIHZhciBsb2dQYXRoID0gUGF0aC5Db21iaW5lKGRhdGFEaXIsICJsb2dzIiwgJCJhbWQtaW5zdGFsbC17RGF0ZVRpbWUuTm93Onl5eXlNTWRkLUhIbW1zc30ubG9nIik7CiAgICAgICAgdmFyIGluc3RhbGwgPSBSdW5Qcm9jZXNzKHNldHVwLCAkIi1JTlNUQUxMIC1MT0cgXCJ7bG9nUGF0aH1cIiIsCiAgICAgICAgICAgIFBhdGguR2V0RGlyZWN0b3J5TmFtZShzZXR1cCksIDYwMDAwMCk7CiAgICAgICAgaWYgKGluc3RhbGwuZXhpdENvZGUgIT0gMCkKICAgICAgICB7CiAgICAgICAgICAgIGxvZ2dlci5XYXJuKCLoh6rliqjpmLLlpI3lj5EiLCAkIumdmem7mOWuieijheWksei0pe+8mntUcmltKGluc3RhbGwub3V0cHV0KX0iKTsKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgIH0KCiAgICAgICAgbG9nZ2VyLkluZm8oIuiHquWKqOmYsuWkjeWPkSIsICQi6Z2Z6buY5a6J6KOF5a6M5oiQ77yM5pel5b+X77yae2xvZ1BhdGh9Iik7CiAgICAgICAgcmV0dXJuIHRydWU7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgKGludCBleGl0Q29kZSwgc3RyaW5nIG91dHB1dCkgUnVuUHJvY2VzcygKICAgICAgICBzdHJpbmcgZmlsZSwgc3RyaW5nIGFyZ3VtZW50cywgc3RyaW5nPyB3b3JraW5nRGlyZWN0b3J5LCBpbnQgdGltZW91dE1zKQogICAgewogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgdmFyIHBzaSA9IG5ldyBQcm9jZXNzU3RhcnRJbmZvKGZpbGUsIGFyZ3VtZW50cykKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgVXNlU2hlbGxFeGVjdXRlID0gZmFsc2UsCiAgICAgICAgICAgICAgICBDcmVhdGVOb1dpbmRvdyA9IHRydWUsCiAgICAgICAgICAgICAgICBXaW5kb3dTdHlsZSA9IFByb2Nlc3NXaW5kb3dTdHlsZS5IaWRkZW4sCiAgICAgICAgICAgICAgICBSZWRpcmVjdFN0YW5kYXJkT3V0cHV0ID0gdHJ1ZSwKICAgICAgICAgICAgICAgIFJlZGlyZWN0U3RhbmRhcmRFcnJvciA9IHRydWUKICAgICAgICAgICAgfTsKICAgICAgICAgICAgaWYgKCFzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKHdvcmtpbmdEaXJlY3RvcnkpKSBwc2kuV29ya2luZ0RpcmVjdG9yeSA9IHdvcmtpbmdEaXJlY3Rvcnk7CiAgICAgICAgICAgIHVzaW5nIHZhciBwcm9jZXNzID0gUHJvY2Vzcy5TdGFydChwc2kpOwogICAgICAgICAgICBpZiAocHJvY2VzcyBpcyBudWxsKSByZXR1cm4gKC0xLCAi6L+b56iL5pyq5ZCv5YqoIik7CiAgICAgICAgICAgIHZhciBvdXRUYXNrID0gcHJvY2Vzcy5TdGFuZGFyZE91dHB1dC5SZWFkVG9FbmRBc3luYygpOwogICAgICAgICAgICB2YXIgZXJyVGFzayA9IHByb2Nlc3MuU3RhbmRhcmRFcnJvci5SZWFkVG9FbmRBc3luYygpOwogICAgICAgICAgICBpZiAoIXByb2Nlc3MuV2FpdEZvckV4aXQodGltZW91dE1zKSkKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgdHJ5IHsgcHJvY2Vzcy5LaWxsKCk7IH0gY2F0Y2ggeyAvKiDlv73nlaUgKi8gfQogICAgICAgICAgICAgICAgcmV0dXJuICgtMiwgIuaJp+ihjOi2heaXtiIpOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHZhciBvdXRwdXQgPSAob3V0VGFzay5HZXRBd2FpdGVyKCkuR2V0UmVzdWx0KCkgKyBFbnZpcm9ubWVudC5OZXdMaW5lICsKICAgICAgICAgICAgICAgICAgICAgICAgICBlcnJUYXNrLkdldEF3YWl0ZXIoKS5HZXRSZXN1bHQoKSkuVHJpbSgpOwogICAgICAgICAgICByZXR1cm4gKHByb2Nlc3MuRXhpdENvZGUsIG91dHB1dCk7CiAgICAgICAgfQogICAgICAgIGNhdGNoIChFeGNlcHRpb24gZXgpCiAgICAgICAgewogICAgICAgICAgICByZXR1cm4gKC0zLCBleC5NZXNzYWdlKTsKICAgICAgICB9CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgU3RhdGUgTG9hZFN0YXRlKHN0cmluZyBkYXRhRGlyKQogICAgewogICAgICAgIHZhciBwYXRoID0gUGF0aC5Db21iaW5lKGRhdGFEaXIsIFN0YXRlRmlsZU5hbWUpOwogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgaWYgKCFGaWxlLkV4aXN0cyhwYXRoKSkgcmV0dXJuIG5ldyBTdGF0ZSgpOwogICAgICAgICAgICByZXR1cm4gSnNvblNlcmlhbGl6ZXIuRGVzZXJpYWxpemU8U3RhdGU+KEZpbGUuUmVhZEFsbFRleHQocGF0aCkpID8/IG5ldyBTdGF0ZSgpOwogICAgICAgIH0KICAgICAgICBjYXRjaCB7IHJldHVybiBuZXcgU3RhdGUoKTsgfQogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIHZvaWQgU2F2ZVN0YXRlKHN0cmluZyBkYXRhRGlyLCBTdGF0ZSBzdGF0ZSkKICAgIHsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIERpcmVjdG9yeS5DcmVhdGVEaXJlY3RvcnkoZGF0YURpcik7CiAgICAgICAgICAgIEZpbGUuV3JpdGVBbGxUZXh0KFBhdGguQ29tYmluZShkYXRhRGlyLCBTdGF0ZUZpbGVOYW1lKSwgSnNvblNlcmlhbGl6ZXIuU2VyaWFsaXplKHN0YXRlKSk7CiAgICAgICAgfQogICAgICAgIGNhdGNoIHsgLyog54q25oCB5YaZ5aSx6LSl5LiN5bqU5b2x5ZON5Li75rWB56iLICovIH0KICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBzdHJpbmcgVHJpbShzdHJpbmc/IHRleHQpCiAgICB7CiAgICAgICAgaWYgKHN0cmluZy5Jc051bGxPcldoaXRlU3BhY2UodGV4dCkpIHJldHVybiAi5peg6L6T5Ye6IjsKICAgICAgICByZXR1cm4gdGV4dC5MZW5ndGggPiAzMDAgPyB0ZXh0Wy4uMzAwXSA6IHRleHQ7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgdm9pZCBUcnlEZWxldGUoc3RyaW5nIHBhdGgpCiAgICB7CiAgICAgICAgdHJ5IHsgaWYgKEZpbGUuRXhpc3RzKHBhdGgpKSBGaWxlLkRlbGV0ZShwYXRoKTsgfSBjYXRjaCB7IC8qIOW/veeVpSAqLyB9CiAgICB9Cn0K
+using System.Diagnostics;
+using System.Security;
+using System.Text;
+using System.Text.Json;
+using AmdDriverGuard.Config;
+using AmdDriverGuard.Detection;
+using AmdDriverGuard.Logging;
+
+namespace AmdDriverGuard.Fix;
+
+/// <summary>
+/// 防复发闭环：高权限计划任务每小时检查“无声掉驱动”特征，异常时用本地驱动静默重装。
+/// 只在设备错误码或刷新率丢失时触发；不追驱动版本，不自动改用户主动升级的版本。
+/// </summary>
+public static class AutoRepair
+{
+    public const string TaskName = @"AMD-Driver-Guard-AutoRepair";
+    public const string MutexName = @"Local\AMD-Driver-Guard-AutoRepair";
+    private const string StateFileName = "autorepair-state.json";
+    private const int MaxAttemptsPerDay = 3;
+
+    private sealed class State
+    {
+        public string LastAttemptDate { get; set; } = string.Empty;
+        public int AttemptsToday { get; set; }
+        public bool PendingVerify { get; set; }
+        public DateTime? LastAttempt { get; set; }
+    }
+
+    /// <summary>纯判定，便于单测：设备异常、无 AMD 显卡、刷新率丢失任一成立即需要修复。</summary>
+    public static (bool needsRepair, string reason) NeedsRepair(
+        bool deviceOk, string deviceDetail, bool amdPresent, int refreshRate, int minRefreshRate)
+    {
+        if (!deviceOk) return (true, deviceDetail);
+        if (!amdPresent) return (true, "未检测到 AMD 显卡");
+        if (refreshRate < minRefreshRate) return (true, $"刷新率 {refreshRate}Hz < {minRefreshRate}Hz");
+        return (false, "设备与刷新率正常");
+    }
+
+    /// <summary>真实系统判定。放到线程池执行，避免 STA 线程上的 WMI 死锁。</summary>
+    private static (bool needsRepair, string reason) Evaluate(AppConfig config)
+    {
+        var probe = new WindowsSystemProbe();
+        var (deviceOk, deviceDetail) = probe.CheckDeviceStatus();
+        var gpu = new WmiGpuInfoProvider().GetAllGpus().FirstOrDefault(g => g.IsAmd);
+        return NeedsRepair(deviceOk, deviceDetail, gpu is not null,
+            gpu?.RefreshRate ?? 0, config.MinRefreshRate);
+    }
+
+    /// <summary>安装/更新高权限计划任务：登录时 + 每小时各触发一次，隐藏运行。</summary>
+    public static (bool ok, string message) InstallTask(string exePath)
+    {
+        if (!WuDriverLock.IsAdministrator())
+            return (false, "需要管理员权限，请通过面板的 UAC 授权入口启用");
+
+        try
+        {
+            var user = System.Security.Principal.WindowsIdentity.GetCurrent().Name;
+            var now = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss");
+            var command = SecurityElement.Escape($"\"{exePath}\"");
+            var userId = SecurityElement.Escape(user);
+            var xml = $"""
+                <?xml version="1.0" encoding="UTF-16"?>
+                <Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+                  <RegistrationInfo>
+                    <Description>AMD Driver Guard 自动防复发：检测无声掉驱动并用本地驱动修复</Description>
+                  </RegistrationInfo>
+                  <Triggers>
+                    <LogonTrigger><Enabled>true</Enabled></LogonTrigger>
+                    <TimeTrigger>
+                      <StartBoundary>{now}</StartBoundary>
+                      <Enabled>true</Enabled>
+                      <Repetition><Interval>PT1H</Interval><StopAtDurationEnd>false</StopAtDurationEnd></Repetition>
+                    </TimeTrigger>
+                  </Triggers>
+                  <Principals>
+                    <Principal id="Author">
+                      <UserId>{userId}</UserId>
+                      <LogonType>InteractiveToken</LogonType>
+                      <RunLevel>HighestAvailable</RunLevel>
+                    </Principal>
+                  </Principals>
+                  <Settings>
+                    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+                    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
+                    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+                    <AllowHardTerminate>true</AllowHardTerminate>
+                    <StartWhenAvailable>true</StartWhenAvailable>
+                    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+                    <IdleSettings><StopOnIdleEnd>false</StopOnIdleEnd><RestartOnIdle>false</RestartOnIdle></IdleSettings>
+                    <Enabled>true</Enabled>
+                    <Hidden>true</Hidden>
+                    <RunOnlyIfIdle>false</RunOnlyIfIdle>
+                    <WakeToRun>false</WakeToRun>
+                    <ExecutionTimeLimit>PT30M</ExecutionTimeLimit>
+                    <Priority>7</Priority>
+                  </Settings>
+                  <Actions Context="Author">
+                    <Exec>
+                      <Command>{command}</Command>
+                      <Arguments>--auto-repair</Arguments>
+                    </Exec>
+                  </Actions>
+                </Task>
+                """;
+
+            var xmlPath = Path.Combine(Path.GetTempPath(), "amd-driver-guard-autorepair.xml");
+            File.WriteAllText(xmlPath, xml, Encoding.Unicode);
+            var result = RunProcess("schtasks.exe", $"/Create /TN \"{TaskName}\" /XML \"{xmlPath}\" /F", null, 60000);
+            TryDelete(xmlPath);
+            return result.exitCode == 0
+                ? (true, "已启用自动防复发：登录后及每小时静默检查，异常时用本地驱动修复")
+                : (false, $"启用失败：{Trim(result.output)}");
+        }
+        catch (Exception ex)
+        {
+            return (false, $"启用失败：{ex.Message}");
+        }
+    }
+
+    public static (bool ok, string message) UninstallTask()
+    {
+        if (!WuDriverLock.IsAdministrator())
+            return (false, "需要管理员权限，请通过面板的 UAC 授权入口关闭");
+
+        var result = RunProcess("schtasks.exe", $"/Delete /TN \"{TaskName}\" /F", null, 60000);
+        return result.exitCode == 0
+            ? (true, "已关闭自动防复发（计划任务已删除，本地驱动文件保留）")
+            : (false, $"关闭失败：{Trim(result.output)}");
+    }
+
+    public static bool IsTaskInstalled()
+    {
+        var result = RunProcess("schtasks.exe", $"/Query /TN \"{TaskName}\"", null, 30000);
+        return result.exitCode == 0;
+    }
+
+    /// <summary>计划任务入口：检查 → 修复 → 写待复检标记；下一轮验证后清标记。</summary>
+    public static int Run(string dataDir, AppConfig config, RuntimeLogger logger)
+    {
+        using var mutex = new Mutex(true, MutexName, out var createdNew);
+        if (!createdNew)
+        {
+            logger.Info("自动防复发", "已有实例在运行，跳过本轮");
+            return 0;
+        }
+
+        var state = LoadState(dataDir);
+        var (needsRepair, reason) = Task.Run(() => Evaluate(config)).GetAwaiter().GetResult();
+
+        if (state.PendingVerify)
+        {
+            if (!needsRepair)
+            {
+                state.PendingVerify = false;
+                SaveState(dataDir, state);
+                logger.Info("自动防复发", "复检通过，设备与刷新率已恢复");
+                return 0;
+            }
+            logger.Warn("自动防复发", $"复检仍异常：{reason}");
+        }
+
+        if (!needsRepair)
+        {
+            logger.Info("自动防复发", "本轮正常，无需修复");
+            return 0;
+        }
+
+        var today = DateTime.Now.ToString("yyyy-MM-dd");
+        if (state.LastAttemptDate != today)
+        {
+            state.LastAttemptDate = today;
+            state.AttemptsToday = 0;
+        }
+        if (state.AttemptsToday >= MaxAttemptsPerDay)
+        {
+            logger.Warn("自动防复发", $"今日已尝试 {MaxAttemptsPerDay} 次仍异常，停止自动重装以免反复重启");
+            return 0;
+        }
+
+        var installer = DriverInstaller.FindBundledInstaller();
+        if (installer is null)
+        {
+            logger.Error("自动防复发", "未找到 resources/drivers 中的本地驱动安装器");
+            return 1;
+        }
+
+        state.AttemptsToday++;
+        state.LastAttempt = DateTime.Now;
+        state.PendingVerify = true;
+        SaveState(dataDir, state);
+
+        logger.Warn("自动防复发", $"触发修复：{reason}；安装器：{installer}");
+        var silentOk = TrySilentInstall(installer, dataDir, logger);
+        if (!silentOk)
+        {
+            logger.Warn("自动防复发", "静默安装失败，回退到已提权的可见安装向导");
+            var (ok, msg) = DriverInstaller.InstallFromLocal(installer);
+            logger.Info("自动防复发", $"可见安装向导启动：{ok} {msg}");
+        }
+        return 0;
+    }
+
+    /// <summary>
+    /// 尝试 AMD 官方静默安装：先 -extract 解包，再 Setup.exe -INSTALL -LOG。
+    /// 任一步失败即返回 false，由调用方回退可见向导。
+    /// </summary>
+    private static bool TrySilentInstall(string installer, string dataDir, RuntimeLogger logger)
+    {
+        var driverDir = Path.GetDirectoryName(installer) ?? DriverInstaller.BundledDriversDirectory;
+        var extractRoot = Path.Combine(driverDir, "extracted");
+        Directory.CreateDirectory(extractRoot);
+        var started = DateTime.Now.AddMinutes(-2);
+
+        var extract = RunProcess(installer, "-extract", driverDir, 300000);
+        if (extract.exitCode != 0 && !Directory.Exists(Path.Combine(driverDir, "Packages")))
+        {
+            logger.Warn("自动防复发", $"静默解包失败：{Trim(extract.output)}");
+            return false;
+        }
+
+        var candidates = Directory.EnumerateFiles(extractRoot, "Setup.exe", SearchOption.AllDirectories);
+        if (Directory.Exists(@"C:\AMD"))
+            candidates = candidates.Concat(Directory.EnumerateFiles(@"C:\AMD", "Setup.exe", SearchOption.AllDirectories));
+
+        var setup = candidates
+            .Where(f => File.GetLastWriteTime(f) >= started)
+            .OrderByDescending(File.GetLastWriteTime)
+            .FirstOrDefault();
+        if (setup is null)
+        {
+            logger.Warn("自动防复发", "解包后未找到 Setup.exe");
+            return false;
+        }
+
+        var logPath = Path.Combine(dataDir, "logs", $"amd-install-{DateTime.Now:yyyyMMdd-HHmmss}.log");
+        var install = RunProcess(setup, $"-INSTALL -LOG \"{logPath}\"",
+            Path.GetDirectoryName(setup), 600000);
+        if (install.exitCode != 0)
+        {
+            logger.Warn("自动防复发", $"静默安装失败：{Trim(install.output)}");
+            return false;
+        }
+
+        logger.Info("自动防复发", $"静默安装完成，日志：{logPath}");
+        return true;
+    }
+
+    private static (int exitCode, string output) RunProcess(
+        string file, string arguments, string? workingDirectory, int timeoutMs)
+    {
+        try
+        {
+            var psi = new ProcessStartInfo(file, arguments)
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                WindowStyle = ProcessWindowStyle.Hidden,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            };
+            if (!string.IsNullOrWhiteSpace(workingDirectory)) psi.WorkingDirectory = workingDirectory;
+            using var process = Process.Start(psi);
+            if (process is null) return (-1, "进程未启动");
+            var outTask = process.StandardOutput.ReadToEndAsync();
+            var errTask = process.StandardError.ReadToEndAsync();
+            if (!process.WaitForExit(timeoutMs))
+            {
+                try { process.Kill(); } catch { /* 忽略 */ }
+                return (-2, "执行超时");
+            }
+            var output = (outTask.GetAwaiter().GetResult() + Environment.NewLine +
+                          errTask.GetAwaiter().GetResult()).Trim();
+            return (process.ExitCode, output);
+        }
+        catch (Exception ex)
+        {
+            return (-3, ex.Message);
+        }
+    }
+
+    private static State LoadState(string dataDir)
+    {
+        var path = Path.Combine(dataDir, StateFileName);
+        try
+        {
+            if (!File.Exists(path)) return new State();
+            return JsonSerializer.Deserialize<State>(File.ReadAllText(path)) ?? new State();
+        }
+        catch { return new State(); }
+    }
+
+    private static void SaveState(string dataDir, State state)
+    {
+        try
+        {
+            Directory.CreateDirectory(dataDir);
+            File.WriteAllText(Path.Combine(dataDir, StateFileName), JsonSerializer.Serialize(state));
+        }
+        catch { /* 状态写失败不应影响主流程 */ }
+    }
+
+    private static string Trim(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return "无输出";
+        return text.Length > 300 ? text[..300] : text;
+    }
+
+    private static void TryDelete(string path)
+    {
+        try { if (File.Exists(path)) File.Delete(path); } catch { /* 忽略 */ }
+    }
+}

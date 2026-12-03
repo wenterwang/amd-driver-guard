@@ -1,1 +1,50 @@
-dXNpbmcgQW1kRHJpdmVyR3VhcmQuRml4Owp1c2luZyBYdW5pdDsKCm5hbWVzcGFjZSBBbWREcml2ZXJHdWFyZC5UZXN0czsKCnB1YmxpYyBjbGFzcyBBdXRvUmVwYWlyVGVzdHMKewogICAgW0ZhY3RdCiAgICBwdWJsaWMgdm9pZCDorr7lpIflvILluLjml7bop6blj5Hkv67lpI0oKQogICAgewogICAgICAgIHZhciAobmVlZHMsIHJlYXNvbikgPSBBdXRvUmVwYWlyLk5lZWRzUmVwYWlyKAogICAgICAgICAgICBkZXZpY2VPazogZmFsc2UsIGRldmljZURldGFpbDogIumUmeivr+eggSAzMe+8iOmpseWKqOWKoOi9veWksei0pe+8iSIsCiAgICAgICAgICAgIGFtZFByZXNlbnQ6IHRydWUsIHJlZnJlc2hSYXRlOiA2MCwgbWluUmVmcmVzaFJhdGU6IDU5KTsKCiAgICAgICAgQXNzZXJ0LlRydWUobmVlZHMpOwogICAgICAgIEFzc2VydC5Db250YWlucygi6ZSZ6K+v56CBIDMxIiwgcmVhc29uKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIOWIt+aWsOeOh+S4ouWkseaXtuinpuWPkeS/ruWkjSgpCiAgICB7CiAgICAgICAgdmFyIChuZWVkcywgcmVhc29uKSA9IEF1dG9SZXBhaXIuTmVlZHNSZXBhaXIoCiAgICAgICAgICAgIGRldmljZU9rOiB0cnVlLCBkZXZpY2VEZXRhaWw6ICLmraPluLgiLAogICAgICAgICAgICBhbWRQcmVzZW50OiB0cnVlLCByZWZyZXNoUmF0ZTogMCwgbWluUmVmcmVzaFJhdGU6IDU5KTsKCiAgICAgICAgQXNzZXJ0LlRydWUobmVlZHMpOwogICAgICAgIEFzc2VydC5Db250YWlucygi5Yi35paw546HIiwgcmVhc29uKTsKICAgIH0KCiAgICBbRmFjdF0KICAgIHB1YmxpYyB2b2lkIOiuvuWkh+S4juWIt+aWsOeOh+ato+W4uOaXtuS4jeinpuWPkeS/ruWkjSgpCiAgICB7CiAgICAgICAgdmFyIChuZWVkcywgXykgPSBBdXRvUmVwYWlyLk5lZWRzUmVwYWlyKAogICAgICAgICAgICBkZXZpY2VPazogdHJ1ZSwgZGV2aWNlRGV0YWlsOiAi5q2j5bi4IiwKICAgICAgICAgICAgYW1kUHJlc2VudDogdHJ1ZSwgcmVmcmVzaFJhdGU6IDYwLCBtaW5SZWZyZXNoUmF0ZTogNTkpOwoKICAgICAgICBBc3NlcnQuRmFsc2UobmVlZHMpOwogICAgfQoKICAgIFtGYWN0XQogICAgcHVibGljIHZvaWQg5pyq5qOA5rWL5YiwQU1E5pi+5Y2h5pe26Kem5Y+R5L+u5aSNKCkKICAgIHsKICAgICAgICB2YXIgKG5lZWRzLCByZWFzb24pID0gQXV0b1JlcGFpci5OZWVkc1JlcGFpcigKICAgICAgICAgICAgZGV2aWNlT2s6IHRydWUsIGRldmljZURldGFpbDogIuato+W4uCIsCiAgICAgICAgICAgIGFtZFByZXNlbnQ6IGZhbHNlLCByZWZyZXNoUmF0ZTogNjAsIG1pblJlZnJlc2hSYXRlOiA1OSk7CgogICAgICAgIEFzc2VydC5UcnVlKG5lZWRzKTsKICAgICAgICBBc3NlcnQuQ29udGFpbnMoIkFNRCIsIHJlYXNvbik7CiAgICB9Cn0K
+using AmdDriverGuard.Fix;
+using Xunit;
+
+namespace AmdDriverGuard.Tests;
+
+public class AutoRepairTests
+{
+    [Fact]
+    public void 设备异常时触发修复()
+    {
+        var (needs, reason) = AutoRepair.NeedsRepair(
+            deviceOk: false, deviceDetail: "错误码 31（驱动加载失败）",
+            amdPresent: true, refreshRate: 60, minRefreshRate: 59);
+
+        Assert.True(needs);
+        Assert.Contains("错误码 31", reason);
+    }
+
+    [Fact]
+    public void 刷新率丢失时触发修复()
+    {
+        var (needs, reason) = AutoRepair.NeedsRepair(
+            deviceOk: true, deviceDetail: "正常",
+            amdPresent: true, refreshRate: 0, minRefreshRate: 59);
+
+        Assert.True(needs);
+        Assert.Contains("刷新率", reason);
+    }
+
+    [Fact]
+    public void 设备与刷新率正常时不触发修复()
+    {
+        var (needs, _) = AutoRepair.NeedsRepair(
+            deviceOk: true, deviceDetail: "正常",
+            amdPresent: true, refreshRate: 60, minRefreshRate: 59);
+
+        Assert.False(needs);
+    }
+
+    [Fact]
+    public void 未检测到AMD显卡时触发修复()
+    {
+        var (needs, reason) = AutoRepair.NeedsRepair(
+            deviceOk: true, deviceDetail: "正常",
+            amdPresent: false, refreshRate: 60, minRefreshRate: 59);
+
+        Assert.True(needs);
+        Assert.Contains("AMD", reason);
+    }
+}
